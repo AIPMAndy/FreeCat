@@ -275,7 +275,7 @@ canvas:focus-visible{outline-offset:-4px;border-radius:24px}
   letter-spacing:.01em;
   pointer-events:auto;
 }
-.credit-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.credit-pill span{min-width:0;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
 .credit-pill a{text-decoration:underline;text-underline-offset:2px;flex:none;opacity:.92}
 .credit-pill a:hover{opacity:1}
 .stage.studio .credit-pill{
@@ -609,10 +609,111 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+#notice{position:fixed;z-index:2000;bottom:22px;left:50%;transform:translateX(-50%);max-width:90vw;color:#fff;background:#1e262c;padding:10px 18px;box-shadow:0 6px 24px #0002;border-radius:14px;font-size:15px;width:max-content}#notice:empty{display:none}
+#manual{color:#15212e;background:white;border:0;border-radius:16px;font:16px/1.6 Helvetica,sans-serif;padding:24px;width:min(90vw,400px)}
+#manual::backdrop{background:#08142099}#manual input{display:block;width:100%;background:#f0f3fa;color:#151920;padding:10px;border:1px solid #9ab;border-radius:8px;margin:14px 0}
+#manual button{color:white;background:#15212e;padding:0 20px;border:none;border-radius:8px;min-height:44px}
+/* A portrait on the right, tactile controls on the left. */
+:root{--bg:#f8f1e3;--accent:#983e21;--gold:#984028;--line:#3a2c1d2a}
+body{background:var(--bg);font-family:"Avenir Next","PingFang SC",sans-serif}
+body.night{--accent:#f3b58f;--line:#fff3da42}
+.skip{position:absolute;top:-100px;background:var(--ink);color:var(--bg);padding:12px;z-index:10}.skip:focus{top:10px}
+.shell{max-width:1250px}
+.top{border-color:var(--line);padding:7px 0 18px}
+.brand{font-size:24px;letter-spacing:-.05em;min-height:44px}
+.primary-nav{background:transparent;border:none;gap:4px;padding:0}
+.primary-nav a{font-size:14px;min-height:44px;min-width:44px}
+.primary-nav a:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+#photoSource{display:inline-flex;align-items:center;min-height:32px}
+#photoSource:focus-visible{outline-color:currentColor;outline-offset:1px}
+footer a{display:inline-flex;align-items:center;min-height:36px}
+.how,.room-end span,.caption .status{text-wrap:balance}
+.caption[data-error] .status{font-weight:600;color:var(--accent)}
+.caption[data-error] .wave{display:none}
+.primary-nav a[aria-current=page]{background:var(--accent);color:var(--bg)}
+.sanctuary{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.12fr);grid-template-rows:auto auto auto auto auto;column-gap:6%;row-gap:0;align-content:center;justify-items:start;padding:36px 0 16px}
+.stage-heading{grid-area:1/1;align-self:end;display:block}
+.stage{grid-area:1/2/5/3;height:auto;aspect-ratio:1;max-width:min(100%,67svh);min-height:0;justify-self:center}
+.frame{border-radius:45% 45% 22px 22px;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line)}
+.frame:focus-within{outline:3px solid var(--accent);outline-offset:5px}
+.credit-pill{font-size:12px;background:#191711d9;padding-block:1px}
+.caption{grid-area:2/1;justify-content:flex-start;min-height:60px;align-self:center;font-size:14px}
+.caption .dot{display:none}
+.wave{display:flex;align-items:center;gap:3px;height:32px;color:var(--accent);margin-right:8px}
+.wave i{display:block;height:var(--h);width:3px;background:currentColor;border-radius:10px;transform:scaleY(.7)}
+.stroking .wave i{animation:pat .65s var(--d) ease infinite alternate}
+@keyframes pat{from{transform:scaleY(.34)}to{transform:scaleY(1.3)}}
+.dock{grid-area:3/1;display:grid;justify-content:start;gap:28px;padding:16px 0;align-self:center}
+.edition{display:flex;align-items:center;gap:12px;font:14px Menlo,monospace;color:var(--accent);letter-spacing:.08em}
+.edition svg{width:38px;transform:rotate(-12deg)}
+.edition b{font:italic 24px Georgia,"Songti SC",serif;letter-spacing:-.02em;border-left:1px solid currentColor;padding-left:12px}
+h1{font:600 clamp(36px,4.05vw,64px)/1.35 "Songti SC",Georgia,serif;letter-spacing:-.06em;margin:22px 0 12px;white-space:normal}
+html[lang=en] h1{font:italic 500 clamp(44px,5.7vw,86px)/1.1 Georgia,serif;letter-spacing:-.06em}
+.how{font-size:16px;margin:0;color:var(--muted)}
+.swatches{gap:14px}
+.swatch{width:62px;height:auto;grid-template-rows:62px auto;gap:8px;padding:0;border:0;box-shadow:none;font-size:13px}
+.swatch:hover,.swatch[aria-pressed=true]{border:0;box-shadow:none;background:transparent;color:var(--accent)}
+.swatch img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--frame-bg);outline:1px solid var(--line);outline-offset:2px}
+.swatch[aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:3px}
+.swatch[aria-pressed=true] .swatch-name{font-weight:700}
+.swatch-ai{bottom:25px}
+.controls{justify-content:start}
+.controls button,.controls summary{font-size:14px}
+.controls #sound{background:var(--ink);color:var(--bg);min-width:130px}
+.controls #sound[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.controls details[open] summary{margin-left:0}
+.controls .options{margin-left:0}
+.room-end{grid-area:4/1;align-self:start;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
+.room-end span{font-size:13px;color:var(--muted)}
+#shareCat{padding:5px 0;border:none;white-space:nowrap;background:none;color:var(--accent);font-size:14px;font-weight:600}
+.creator-bar{grid-area:5/1/6/3;border-width:1px 0 0;padding:18px 0 0;margin-top:44px;max-width:none;background:none;border-color:var(--line);border-radius:0}
+.creator-bar .creator-tag{color:var(--accent)}
+.creator-btn{font-size:14px;min-height:44px}
+footer{font-size:13px;padding-bottom:14px}
+@media(max-width:1060px){.swatch{width:54px;grid-template-rows:54px auto}.swatches{gap:10px}.sanctuary{column-gap:4%}.primary-nav a{padding:7px 10px}.controls #sound{min-width:110px}}
+@media(max-width:960px){.primary-nav{justify-content:center}.sanctuary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.controls button,.controls summary{padding:9px 12px}}
+@media(max-width:800px){
+ .shell{max-width:600px;padding-top:8px}
+ .top{gap:4px;padding:0 0 5px;margin:0}.top-actions button{font-size:13px}
+ .brand{font-size:20px}
+ .primary-nav{gap:0;justify-content:space-between}
+ .primary-nav a{padding:5px 8px;font-size:13px}
+ .sanctuary{display:flex;gap:0;padding:0;align-items:center;justify-content:start}
+ .stage-heading{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:16px 0 18px}
+ .edition{gap:6px}.edition svg{width:28px}.edition b{font-size:18px;border:0;padding:0}
+ #editionNo{display:none}
+ h1,html[lang=en] h1{text-align:right;font-size:clamp(22px,6.3vw,32px);margin:0}
+ .how{grid-column:1/-1;font-size:14px;text-align:center}
+ .stage{width:calc(100% - 12px);max-width:min(100%,45svh);margin:auto}
+ .frame{border-radius:36% 36% 14px 14px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line)}
+ .credit-pill{font-size:12px;max-width:96%;right:2%;bottom:7px;padding:2px 10px;border-radius:15px}
+ .caption{align-self:center;min-height:50px;margin-top:4px}
+ .dock{display:flex;justify-content:center;gap:12px;padding:0}
+ .controls,.controls details[open] summary,.controls .options{justify-content:center;margin:auto}
+ .swatches{gap:clamp(9px,4vw,20px)}
+ .swatch{width:clamp(44px,12vw,56px);grid-template-rows:clamp(44px,12vw,56px) auto}
+ .room-end{margin-top:12px}.room-end span{font-size:12px}
+ .creator-bar{margin-top:16px;padding:14px 0;gap:14px}
+ .creator-btn{font-size:13px}
+ footer{font-size:12px}
+}
+@media(max-width:410px){
+ .primary-nav a{font-size:12px;padding:5px 3px}
+ .controls{gap:5px}.controls button,.controls summary{padding:9px 11px;font-size:13px}
+ .controls #sound{min-width:100px}
+}
+@media(max-width:375px){
+ .primary-nav{display:grid;grid-template-columns:repeat(3,1fr)}
+ .primary-nav a{font-size:13px}
+}
+@media(max-width:354px){
+ .edition svg{width:22px}.room-end span{max-width:54%}
+ .swatches{gap:10px}
+}
 </style>
 <link rel="canonical" href="https://aipmandy.github.io/FreeCat/room.html"><meta property="og:url" content="https://aipmandy.github.io/FreeCat/room.html"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/FreeCat/#website","name":"FreeCat — Stay a little","url":"https://aipmandy.github.io/FreeCat/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/FreeCat/room.html#webpage","name":"FreeCat — Stay a little","url":"https://aipmandy.github.io/FreeCat/room.html","description":"A quiet, artful place to pet a real cat. Real photography, natural purr, free, private and open source.","inLanguage":"zh-CN","isPartOf":{"@id":"https://aipmandy.github.io/FreeCat/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeCat/llms.txt" title="llms.txt">
 </head>
-<body>
+<body><a class="skip" href="#cat" data-en="Skip to cat" data-zh="直接摸猫">Skip to cat</a>
 <main class="shell">
   <header class="top">
     <div class="brand-group">
@@ -631,19 +732,22 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </nav>
     <div class="top-actions">
       <button id="night" aria-pressed="false" type="button" data-en="Night" data-zh="夜间">Night</button>
-      <button id="language" type="button" aria-label="Switch language">中文</button>
+      <button id="language" type="button" aria-label="切换到中文" lang="zh-CN">中文</button>
     </div>
   </header>
 
   <section class="sanctuary" aria-label="Interactive cat room">
     <div class="stage-heading">
+      <div class="edition"><svg viewBox="0 0 68 38" aria-hidden="true"><path d="M6 15C1 3 14 4 18 12S5 24 6 15ZM22 10C21 0 33 -1 33 10S21 20 22 10ZM38 10C40 -1 51 1 49 11S36 20 38 10ZM53 14C59 3 69 9 63 19S48 23 53 14ZM16 32Q18 25 29 20Q35 16 43 21Q55 29 51 34Q49 37 38 34Q34 32 25 35Q12 38 16 32Z" fill="currentColor"/></svg>
+      <span id="editionNo">01 / 05</span><b id="catName">Milo</b></div>
       <h1 id="headline" data-en="Stay a little." data-zh="来，摸一会儿猫。">Stay a little.</h1>
+      <p class="how" data-zh="轻轻拖动手指或鼠标，听听它的呼噜声。" data-en="Stroke with your finger or mouse to hear a purr.">Stroke with your finger or mouse to hear a purr.</p>
     </div>
 
     <div class="stage real-photo" id="stage">
       <div class="frame" id="frame">
         <img id="preview" src="assets/cats/milo-tabby.webp" alt="Milo, curled tabby cat real photograph" fetchpriority="high" decoding="async" width="1024" height="1024">
-        <canvas id="cat" tabindex="0" role="button" aria-label="Pet the cat: drag to stroke, arrows move, space strokes" hidden></canvas>
+        <canvas id="cat" tabindex="0" role="button" aria-label="Pet the cat: drag to stroke, arrows move, Space or Enter to pet" hidden></canvas>
         <div class="credit-pill">
           <span id="photoCredit">Real photo · Milo · Sonkiki</span>
           <a id="photoSource" href="https://commons.wikimedia.org/wiki/File:Cat-sleeping-curled-up.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 ↗</a>
@@ -652,7 +756,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </div>
 
     <div class="caption" id="desktopCaption">
-      <span class="dot" id="dot" aria-hidden="true"></span>
+      <div class="wave" aria-hidden="true"><i style="--h:4px;--d:-0ms"></i><i style="--h:7px;--d:-83ms"></i><i style="--h:13px;--d:-166ms"></i><i style="--h:20px;--d:-249ms"></i><i style="--h:10px;--d:-332ms"></i><i style="--h:16px;--d:-415ms"></i><i style="--h:26px;--d:-498ms"></i><i style="--h:14px;--d:-581ms"></i><i style="--h:9px;--d:-664ms"></i><i style="--h:19px;--d:-747ms"></i><i style="--h:11px;--d:-830ms"></i><i style="--h:6px;--d:-913ms"></i><i style="--h:3px;--d:-996ms"></i></div><span class="dot" id="dot" aria-hidden="true"></span>
       <p class="status" id="status" role="status" aria-live="polite">Loading cat / 正在加载猫咪…</p>
     </div>
 
@@ -690,33 +794,39 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         </details>
       </div>
     </div>
+    <div class="room-end">
+      <span data-en="Keyboard · Arrows to move, Space or Enter to pet" data-zh="键盘操作 · 方向键移动，空格或回车轻抚">Keyboard · Arrows to move, Space or Enter to pet</span>
+      <button id="shareCat" data-en="Share this cat ↗" data-zh="分享这只猫 ↗" type="button">Share this cat ↗</button>
+    </div>
     <aside class="creator-bar" aria-label="Creator contact">
       <div class="creator-id">
         <span class="creator-dot" aria-hidden="true"></span>
         <div class="creator-text">
-          <span class="creator-name" data-en="Created by AI Chief Andy" data-zh="AI 酋长 Andy · 开源出品">Created by AI Chief Andy</span>
-          <span class="creator-sub" data-en="Connect or explore more AI creations" data-zh="欢迎加微信交流，或访问个人网站了解更多">Connect or explore more AI creations</span>
+          <span class="creator-name" data-en="Created by Andy" data-zh="Andy · 开源出品">Created by Andy</span>
+          <span class="creator-sub" data-en="Photos stay on your device" data-zh="照片只留在本机">Photos stay on your device</span>
         </div>
       </div>
       <div class="creator-links">
-        <button id="copyWechat" class="creator-btn" type="button">
+        <button id="copyWechat" data-copy-wechat="AIPMAndy" class="creator-btn" type="button">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.8 4C4.5 4 1 6.9 1 10.6c0 2.1 1.1 3.9 2.9 5.2l-.7 2.4 2.6-1.3c1 .3 2 .4 3 .4.3 0 .6 0 .9-.1-.2-.6-.3-1.2-.3-1.9 0-3.7 3.4-6.6 7.7-6.6h.5C16.7 6 13.1 4 8.8 4Zm-2.5 5.2a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm5 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2ZM16.9 10c-3.5 0-6.4 2.4-6.4 5.4s2.9 5.4 6.4 5.4c.8 0 1.6-.1 2.4-.4l2.2 1.1-.6-2c1.4-1 2.4-2.5 2.4-4.1 0-3-2.9-5.4-6.4-5.4Zm-2.1 4.5a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Zm4.2 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Z"/></svg>
           <span data-en="WeChat: AIPMAndy" data-zh="微信：AIPMAndy">WeChat: AIPMAndy</span>
           <span class="creator-tag" id="wechatCopyTag" data-en="Copy" data-zh="复制">Copy</span>
         </button>
+        <a class="creator-btn" href="https://x.com/AIPMAndy" rel="me">X @AIPMAndy ↗</a>
         <a id="andySite" class="creator-btn site-cta" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
           <span data-en="metaver.vip ↗" data-zh="个人网站 · metaver.vip ↗">metaver.vip ↗</span>
         </a>
+        <a class="creator-btn" href="https://www.a6no1.cn/" data-en="Company ↗" data-zh="公司官网 ↗">Company ↗</a>
       </div>
     </aside>
   </section>
 
   <footer>
     <span data-en="Free · Private · Open source" data-zh="免费 · 隐私本地运行 · 开源">Free · Private · Open source</span>
-    <span><a href="https://github.com/AIPMAndy/FreeCat" data-en="GitHub (MIT)" data-zh="开源仓库 (MIT)">GitHub (MIT)</a> · <a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">metaver.vip</a> · <span data-en="WeChat: AIPMAndy" data-zh="微信：AIPMAndy">WeChat: AIPMAndy</span></span>
+    <span><a href="https://github.com/AIPMAndy/FreeCat" data-en="GitHub (MIT)" data-zh="GitHub 开源仓库 (MIT)">GitHub (MIT)</a> · <a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">metaver.vip</a> · <span data-en="WeChat: AIPMAndy" data-zh="微信：AIPMAndy">WeChat: AIPMAndy</span></span>
   </footer>
-</main>
+</main><div id="notice" role="status" aria-live="polite"></div><dialog id="manual" aria-labelledby="manualTitle"><label><span id="manualTitle"></span><input readonly id="toCopy"></label><form method="dialog"><button id="dismiss">关闭</button></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -846,7 +956,10 @@ const PART_NAMES={
 };
 
 let selectedCat=PHOTO_CAT,image=null,mask=null,box=[0,0,1,1],point=[.52,.39],delta=[0,0],target=[0,0],strength=0,pressed=false,raf=0,last=0,visible=true,failed=false,loadId=0,activeId=null,activeRegionName='';
-const say=s=>{status.dataset.raw=s;roomStatus()};
+const say=(s,isError=false)=>{
+  $('desktopCaption').toggleAttribute('data-error',isError);
+  status.dataset.raw=s;roomStatus();
+};
 
 // WebGL tactile displacement renderer with seamless Canvas 2D fallback.
 let gl=null,glProg=null,glTex=null,glLoc=null,ctx=null,rendererMode='2d';
@@ -1344,8 +1457,13 @@ function makeMask(c){
 
 function load(src,revoke=false,catIndex=null){
   const id=++loadId,im=new Image();
-  const release=()=>{if(revoke)URL.revokeObjectURL(src)};
-  const fail=()=>{if(id!==loadId)return;if(!image)preview.hidden=true;say(image?'Image could not load; previous cat kept. / 图片无法使用，保留原猫咪。':'Sample unavailable. Choose a local photo. / 素材无法加载，请选择本地图片。')};
+  stage.setAttribute('aria-busy','true');
+  say(revoke?'Opening your photo… / 正在打开本地照片…':'Loading cat… / 正在加载猫咪…');
+  const release=()=>{
+    if(id===loadId)stage.setAttribute('aria-busy','false');
+    if(revoke)URL.revokeObjectURL(src);
+  };
+  const fail=()=>{if(id!==loadId)return;if(!image)preview.hidden=true;say(image?'Could not open the image. Your previous cat is still here. / 图片无法打开，已保留原猫咪。':'Sample unavailable. Choose a local photo. / 素材无法加载，请选择本地图片。',true)};
   im.onload=()=>{try{
     if(id!==loadId)return;
     const c=document.createElement('canvas'),ratio=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight));
@@ -1417,19 +1535,19 @@ cv.addEventListener('pointerdown',e=>{if(activeId!==null||e.button!==0||!hit(uv(
 // Touch releases carry user activation; a trusted click also retries if WebKit deferred resume.
 cv.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&hit(uv(e))&&!soundMuted&&(!audio||audio.state!=='running'))gestureSound()});
 cv.addEventListener('keydown',e=>{
-  if(![' ','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)||activeId!==null)return;
+  if(![' ','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)||activeId!==null)return;
   e.preventDefault();
   const step={ArrowLeft:[-.035,0],ArrowRight:[.035,0],ArrowUp:[0,-.035],ArrowDown:[0,.035]}[e.key]||[.012,.012];
   if(!hit(point))point=keyboardHome();
   const p=point.map((v,i)=>Math.max(0,Math.min(.999,v+step[i])));
   if(hit(p)){pressed=true;gestureSound();stroke(p)}
-  else if(e.key===' '&&hit(point)){pressed=true;announceRegion(point);gestureSound();target=[.008,.018];wake()}
+  else if((e.key===' '||e.key==='Enter')&&hit(point)){pressed=true;announceRegion(point);gestureSound();target=[.008,.018];wake()}
 });
 cv.addEventListener('keyup',()=>{if(activeId===null){pressed=false;activeRegionName='';say('Ready to pet / 可以开始抚摸');wake()}});
 cv.addEventListener('blur',()=>{if(activeId===null){pressed=false;activeRegionName='';wake()}});
 
 $('pick').onclick=()=>$('file').click();
-$('file').onchange=e=>{const f=e.target.files[0];if(f){if(f.size>16000000||!['image/png','image/webp','image/jpeg'].includes(f.type))say('Choose PNG, WebP or JPEG under 16 MB. / 请选择 16 MB 以内的图片。');else load(URL.createObjectURL(f),true,null)}e.target.value=''};
+$('file').onchange=e=>{const f=e.target.files[0];if(f){if(f.size>16000000||!['image/png','image/webp','image/jpeg'].includes(f.type))say('Choose PNG, WebP or JPEG up to 16 MB. / 请选择 16 MB 以内的 PNG、WebP 或 JPEG 图片。',true);else load(URL.createObjectURL(f),true,null)}e.target.value=''};
 $('reset').onclick=reset;
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;ctx=cv.getContext('2d',{alpha:true});rendererMode='2d';if(!ctx)fallback();else wake()});
 cv.addEventListener('contextlost',e=>{e.preventDefault();fallback()});
@@ -1442,11 +1560,29 @@ new ResizeObserver(fit).observe(stage);
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible?wake():stop()}).observe(stage);
 
 // Room UI preferences (isolated key; never touches journal/atlas storage).
-let roomPrefs={};try{roomPrefs=JSON.parse(localStorage.getItem('freecat.room.v1')||'{}')||{}}catch{}
+let roomPrefs={},canReadPrefs=false;
+try{
+  const saved=JSON.parse(localStorage.getItem('freecat.room.v1')??'{}');
+  if(saved&&typeof saved==='object'&&!Array.isArray(saved)){
+    roomPrefs=saved;
+    canReadPrefs=true;
+  }
+}catch{}
 soundMuted=roomPrefs.muted===true;
+try{const shared=localStorage.getItem('freecat.ui.lang');if(['zh','en'].includes(shared))roomPrefs.lang=shared}catch{}
 let roomLang=['zh','en'].includes(roomPrefs.lang)?roomPrefs.lang:(navigator.language.toLowerCase().startsWith('zh')?'zh':'en');
 let roomNight=typeof roomPrefs.night==='boolean'?roomPrefs.night:matchMedia('(prefers-color-scheme:dark)').matches;
-function roomSave(){try{localStorage.setItem('freecat.room.v1',JSON.stringify({lang:roomLang,night:roomNight,muted:soundMuted}))}catch{}}
+function roomSave(){
+  if(canReadPrefs){
+    try{
+      localStorage.setItem('freecat.room.v1',JSON.stringify({lang:roomLang,night:roomNight,muted:soundMuted}));
+      return;
+    }catch{}
+  }
+  clearTimeout(noticeTimer);
+  $('notice').textContent=L('无法在此浏览器保存偏好，当前页面仍可使用。','Preferences could not be saved. You can keep playing on this page.');
+  noticeTimer=setTimeout(()=>$('notice').textContent='',5000);
+}
 
 function renderSwatches(){
   const wrap=$('catSwatches');
@@ -1466,25 +1602,31 @@ function renderSwatches(){
         const tag=document.createElement('span');
         tag.className='swatch-ai';
         tag.textContent='AI';
-        tag.setAttribute('aria-hidden','true');
-        b.append(tag);
+        b.append(tag,' ');
       }
       b.onclick=()=>{if(selectedCat!==idx)load(cat.src,false,idx)};
+      const label=document.createElement('span');
+      label.className="swatch-name";
+      b.append(label);
       wrap.append(b);
     });
   }
   [...wrap.children].forEach((b,idx)=>{
     const cat=CATS[idx];
     b.setAttribute('aria-pressed',String(selectedCat===idx));
-    const kind=cat.real?(roomLang==='zh'?'真实摄影':'Real photo'):(roomLang==='zh'?'AI 虚拟猫咪':'AI virtual cat');
-    const lbl=`${cat.name[roomLang]} · ${kind}`;
+    const kind=cat.real?(roomLang==='zh'?'真实摄影':'Real photo'):(roomLang==='zh'?'虚拟猫咪':'Virtual cat');
+    const lbl=(cat.real?'':'AI ')+`${cat.name[roomLang]} · ${kind}`;
     b.setAttribute('aria-label',lbl);
     b.title=lbl;
+    b.querySelector('.swatch-name').textContent=cat.name[roomLang];
   });
 }
 
 function roomPhotoCredit(){
   const cat=currentCat();
+  $('catName').textContent=cat?cat.name[roomLang]:L('本地照片','Local photo');
+  $('editionNo').textContent=cat?'0'+(selectedCat+1)+' / 05':'LOCAL';
+  $('shareCat').textContent=cat?L('分享这只猫 ↗','Share this cat ↗'):L('分享公开房间 ↗','Share room only ↗');
   const creditEl=$('photoCredit'),srcEl=$('photoSource');
   if(!cat){
     const label=roomLang==='zh'?'你的本地照片':'Your local photo';
@@ -1494,7 +1636,7 @@ function roomPhotoCredit(){
     return;
   }
   if(cat.real){
-    const label=roomLang==='zh'?`真实摄影 · ${cat.name.zh} · ${cat.author}`:`Real photograph · ${cat.name.en} · ${cat.author}`;
+    const label=roomLang==='zh'?`真实摄影 · ${cat.name.zh} · ${cat.author}`:`Photo · ${cat.name.en} · ${cat.author}`;
     creditEl.textContent=label;
     srcEl.textContent=`${cat.licenseLabel} ↗`;
     srcEl.href=cat.sourceUrl;
@@ -1509,6 +1651,7 @@ function roomPhotoCredit(){
 }
 
 function roomStatus(){
+  $('desktopCaption').classList.toggle('stroking',pressed);
   const raw=status.dataset.raw||status.textContent;
   if(!status.dataset.raw)status.dataset.raw=raw;
   const parts=raw.split(' / ');
@@ -1518,17 +1661,26 @@ function roomSound(){
   const on=soundButton.getAttribute('aria-pressed')==='true';
   soundButton.textContent=roomLang==='zh'?(on?'关闭呼噜声':'开启呼噜声'):(on?'Mute purr':'Enable purr');
 }
+function L(zh,en){return roomLang==='zh'?zh:en}
 function roomRender(){
+  $('notice').textContent='';
+  document.title=L('FreeCat · 实景撸猫室与呼噜声','FreeCat — Stay a little');
+  document.querySelector('meta[name=description]').content=L('轻抚照片中的猫咪，切换五只猫，聆听呼噜声。可选本地照片，仅在浏览器中处理。','Pet five cats and listen to a purr. Choose a local photo for private, in-browser play.');
+  $('language').setAttribute('aria-label',L('EN · Switch to English','切换到中文'));
+  document.querySelector('.primary-nav').setAttribute('aria-label',L('主要导航','Main navigation'));
+  document.querySelector('.sanctuary').setAttribute('aria-label',L('实景撸猫室','Interactive cat room'));
+  document.querySelector('.creator-bar').setAttribute('aria-label',L('联系作者','Creator contact'));
   document.documentElement.lang=roomLang==='zh'?'zh-CN':'en';
   document.body.classList.toggle('night',roomNight);
   document.querySelector('meta[name=theme-color]').content=roomNight?'#191e1b':'#f5f0e8';
   $('night').setAttribute('aria-pressed',String(roomNight));
   $('night').textContent=roomNight?(roomLang==='zh'?'日间':'Day'):(roomLang==='zh'?'夜间':'Night');
+  $('language').lang=L('en','zh-CN');
   $('language').textContent=roomLang==='zh'?'EN':'中文';
   document.querySelectorAll('[data-en][data-zh]').forEach(el=>{
     if(el.id!=='night'&&el.id!=='sound')el.textContent=el.dataset[roomLang];
   });
-  cv.setAttribute('aria-label',roomLang==='zh'?'拖动手指或鼠标摸猫；方向键移动，空格抚摸':'Pet the cat: drag your pointer, arrows move, space strokes');
+  cv.setAttribute('aria-label',roomLang==='zh'?'拖动手指或鼠标摸猫；方向键移动，空格或回车抚摸':'Pet the cat: drag your pointer, arrows move, Space or Enter to pet');
   $('catSwatches').setAttribute('aria-label',roomLang==='zh'?'选择一只猫':'Choose a cat');
   renderSwatches();
   roomPhotoCredit();
@@ -1537,22 +1689,42 @@ function roomRender(){
   soundCredit();
 }
 
-$('language').onclick=()=>{roomLang=roomLang==='zh'?'en':'zh';roomRender();roomSave()};
+$('language').onclick=()=>{roomLang=roomLang==='zh'?'en':'zh';roomRender();roomSave();try{localStorage.setItem('freecat.ui.lang',roomLang)}catch{}};
 $('night').onclick=()=>{roomNight=!roomNight;roomRender();roomSave()};
 $('defaultCat').onclick=()=>{load(CATS[PHOTO_CAT].src,false,PHOTO_CAT);closeOptions(true)};
 $('nextCat').onclick=()=>{const next=selectedCat===null?PHOTO_CAT:(selectedCat+1)%CATS.length;load(CATS[next].src,false,next)};
 $('file').addEventListener('change',()=>{closeOptions(true)});
 $('reset').addEventListener('click',()=>{closeOptions(true)});
-let toastTimer=0;
-function showToast(msg){const t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
-$('copyWechat').onclick=async()=>{
-  const id='AIPMAndy';
-  let ok=false;
-  try{if(navigator.clipboard){await navigator.clipboard.writeText(id);ok=true}}catch{}
-  if(!ok){try{const ta=document.createElement('textarea');ta.value=id;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch{}}
-  const tag=$('wechatCopyTag');
-  if(tag){tag.textContent=roomLang==='zh'?'已复制 ✓':'Copied ✓';setTimeout(()=>{tag.textContent=tag.dataset[roomLang]},2200)}
-  showToast(ok?(roomLang==='zh'?'已复制微信号：AIPMAndy':'Copied WeChat ID: AIPMAndy'):(roomLang==='zh'?'微信号：AIPMAndy（请手动复制）':'WeChat ID: AIPMAndy'));
+
+let noticeTimer;
+async function copyPublic(text,isId=false){
+ const n=document.getElementById('notice');
+ clearTimeout(noticeTimer);n.textContent='';
+ try{
+  await navigator.clipboard.writeText(text);
+  n.textContent=isId?L('微信号已复制','WeChat ID copied'):L('链接已复制','Link copied');
+  noticeTimer=setTimeout(()=>n.textContent='',2400);
+ }catch{
+  const field=document.getElementById('toCopy');
+  document.getElementById('manualTitle').textContent=isId?L('请手动复制微信号','Copy this WeChat ID manually'):L('请手动复制链接','Copy this link manually');
+  document.getElementById('dismiss').textContent=L('关闭','Close');
+  field.value=text;document.getElementById('manual').showModal();field.focus();field.select();
+ }
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-share],[data-copy-wechat]');
+ if(!btn)return;
+ if(btn.dataset.copyWechat)copyPublic('AIPMAndy',true);
+ else{
+  const url=new URL(location.protocol==='file:'?document.querySelector('link[rel=canonical]')?.href||location.href:location.href);
+  url.search='';url.hash=btn.dataset.share||'';
+  copyPublic(url.href);
+ }
+});
+
+$('shareCat').onclick=()=>{
+ const url=new URL(location.protocol==='file:'?document.querySelector('link[rel=canonical]').href:location.href);url.search='';url.hash=currentCat()?'cat-'+(selectedCat+1):'';
+ copyPublic(url.href);
 };
 new MutationObserver(roomSound).observe(soundButton,{attributes:true,attributeFilter:['aria-pressed']});
 
@@ -1564,7 +1736,13 @@ document.addEventListener('click',e=>{if(disclosure.open&&!disclosure.contains(e
 
 roomRender();
 if(!initRenderer())fallback();
-load(CATS[PHOTO_CAT].src,false,PHOTO_CAT);
+function openSharedCat(){
+  const idx=Number(location.hash.match(/^#cat-([1-5])$/)?.[1])-1;
+  const start=CATS[idx]?idx:PHOTO_CAT;
+  load(CATS[start].src,false,start);
+}
+openSharedCat();
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#cat-'))openSharedCat()});
 </script>
 </body>
 </html>
