@@ -7,7 +7,7 @@
 <meta name="description" content="A quiet, artful place to pet a real cat. Real photography, natural purr, free, private and open source.">
 <title>FreeCat — Stay a little</title>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="assets/freecat.svg" type="image/svg+xml">
+<link rel="icon" href="art/logo.webp" type="image/webp">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FreeCat">
@@ -712,19 +712,60 @@ footer{font-size:13px;padding-bottom:14px}
 }
 </style>
 <link rel="canonical" href="https://aipmandy.github.io/FreeCat/room.html"><meta property="og:url" content="https://aipmandy.github.io/FreeCat/room.html"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/FreeCat/#website","name":"FreeCat — Stay a little","url":"https://aipmandy.github.io/FreeCat/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/FreeCat/room.html#webpage","name":"FreeCat — Stay a little","url":"https://aipmandy.github.io/FreeCat/room.html","description":"A quiet, artful place to pet a real cat. Real photography, natural purr, free, private and open source.","inLanguage":"zh-CN","isPartOf":{"@id":"https://aipmandy.github.io/FreeCat/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeCat/llms.txt" title="llms.txt">
-</head>
+<style>
+/* Result actions keep the surrounding product's palette. */
+.kit-result,.kit-dialog,.kit-landing{box-sizing:border-box;min-width:0;font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:normal;text-align:start;overflow-wrap:anywhere}
+.kit-result{color:inherit;border-top:1px solid var(--line,#9ba5a6);padding:14px 0 4px;margin:14px 0 0;scroll-margin:88px 0;max-width:100%}
+.kit-landing{padding:9px 12px;border-inline-start:3px solid var(--kit-accent);margin:0 0 12px;background:var(--kit-soft);color:var(--kit-accent)}
+.kit-actions,.kit-header{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px}
+.kit-result .kit-actions{margin-top:6px}
+.kit-result :is(.kit-share,.kit-consult,.kit-pin),.kit-dialog :is(.kit-action,.kit-dismiss),.kit-dialog .kit-official{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;border:0;font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;text-transform:none;letter-spacing:0;text-align:start;text-wrap:balance;white-space:normal;color:var(--kit-accent);padding:7px 0;border-radius:3px;box-shadow:none;background:transparent;text-decoration:underline;text-underline-offset:4px;touch-action:manipulation;cursor:pointer}
+.kit-result .kit-consult{font-weight:450;color:inherit}
+.kit-result .kit-pin{border:1px solid currentColor;padding:7px 12px}
+.kit-result .kit-pin:disabled{cursor:default;opacity:.65}
+.kit-result :focus-visible,.kit-dialog :focus-visible{outline:3px solid var(--kit-accent);outline-offset:3px}
+dialog.kit-dialog{--kit-accent:#164a58;position:fixed;inset:0;box-sizing:border-box;max-width:calc(100% - 24px);width:490px;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px - env(safe-area-inset-bottom));margin:auto;padding:clamp(16px,3vw,24px);background:#fdfdfb;color:#192932;border:1px solid #a3b5b6;border-radius:16px;overflow:auto;overscroll-behavior:contain;color-scheme:light;box-shadow:0 20px 90px #09162255}
+dialog.kit-dialog[open]{display:block}
+dialog.kit-dialog::backdrop{background:#071318ab}
+.kit-dialog .kit-header{justify-content:space-between;flex-wrap:nowrap;gap:8px;position:sticky;top:-1px;background:#fdfdfb;z-index:1}
+.kit-dialog .kit-header h2{margin:0;flex:1;min-width:0;letter-spacing:-.02em;color:inherit;font-family:inherit;font-size:21px;font-weight:700;line-height:1.25}
+.kit-dialog .kit-dismiss{min-width:48px;flex:none;text-decoration:none}
+.kit-dialog :is(.kit-policy,.kit-privacy,.kit-error,.kit-note){margin:7px 0;color:#304655;font:inherit;font-size:14px;line-height:1.5}
+.kit-dialog .kit-note{font-weight:650;color:#124d42}
+.kit-dialog .kit-error{color:#972e1d}
+.kit-dialog .kit-label{display:block;font-size:14px;margin:10px 0 6px;font-weight:600;text-align:start;color:inherit}
+.kit-dialog :is(.kit-field,.kit-url,.kit-preview,.kit-id){box-sizing:border-box;display:block;margin:6px 0 10px;min-height:44px;height:auto;width:100%;min-width:0;max-width:100%;border:1px solid #78898c;border-radius:7px;background:white;color:#172930;font:400 16px/1.5 system-ui,sans-serif;letter-spacing:0;padding:9px 11px;text-align:start;resize:vertical;box-shadow:none}
+.kit-dialog :is(.kit-field,.kit-url)::placeholder{color:#59666d}
+.kit-dialog input[aria-invalid=true]{border-color:#972e1d}
+.kit-dialog .kit-id{flex:0 1 122px;min-width:106px;margin:0;font-weight:650}
+.kit-dialog .kit-action{padding:9px 12px;background:var(--kit-accent);color:white;border-radius:7px;text-decoration:none}
+.kit-dialog .kit-actions{margin:4px 0 6px;gap:8px}
+.kit-dialog .kit-actions .kit-action:not(:first-child){background:transparent;border:1px solid var(--kit-accent);color:var(--kit-accent)}
+.kit-dialog [hidden]{display:none!important}
+.kit-dialog textarea.kit-preview{min-height:124px;max-height:32dvh}
+@media print{.kit-result,.kit-dialog,.kit-landing{display:none!important}}
+
+:root{--kit-accent:#893619;--kit-soft:#ffead4}
+body.night{--kit-accent:#ffd5ae;--kit-soft:#3d312e}
+.room-end{flex-wrap:wrap}
+.room-end .kit-result{flex:1 0 100%;margin-top:0;padding:12px 0 0;border-top:1px dashed var(--line)}
+.room-end .kit-actions{gap:4px 16px;margin-top:0}
+.kit-card-title{color:var(--kit-accent);font:600 17px/1.5 Georgia,serif}
+.stage-heading .kit-landing{grid-column:1/-1;margin:0}
+</style>
+<link rel="stylesheet" href="cottage.css?v=3"></head>
 <body><a class="skip" href="#cat" data-en="Skip to cat" data-zh="直接摸猫">Skip to cat</a>
 <main class="shell">
   <header class="top">
     <div class="brand-group">
       <a class="brand" href="room.html" aria-label="FreeCat">
-        <img class="brand-icon" src="assets/freecat.svg" width="34" height="34" alt="" decoding="async">
+        <img class="brand-icon" src="art/logo.webp" width="34" height="34" alt="" decoding="async">
         <span>FreeCat</span>
       </a>
     </div>
     <nav class="primary-nav nav" aria-label="Main navigation">
       <a href="room.html" aria-current="page" data-en="Pet" data-zh="撸猫">Pet</a>
-      <a href="index.html#discover" data-en="Cat atlas" data-zh="猫咪图鉴">Cat atlas</a>
+      <a href="index.html#discover" data-en="Cat atlas" data-zh="图鉴">Cat atlas</a>
       <a href="index.html#identify" data-en="Identify" data-zh="猫咪辨认">Identify</a>
       <a href="index.html#collection" data-en="Cat album" data-zh="猫咪相册">Cat album</a>
       <a href="index.html#care" data-en="Cat care" data-zh="养猫攻略">Cat care</a>
@@ -739,18 +780,18 @@ footer{font-size:13px;padding-bottom:14px}
   <section class="sanctuary" aria-label="Interactive cat room">
     <div class="stage-heading">
       <div class="edition"><svg viewBox="0 0 68 38" aria-hidden="true"><path d="M6 15C1 3 14 4 18 12S5 24 6 15ZM22 10C21 0 33 -1 33 10S21 20 22 10ZM38 10C40 -1 51 1 49 11S36 20 38 10ZM53 14C59 3 69 9 63 19S48 23 53 14ZM16 32Q18 25 29 20Q35 16 43 21Q55 29 51 34Q49 37 38 34Q34 32 25 35Q12 38 16 32Z" fill="currentColor"/></svg>
-      <span id="editionNo">01 / 05</span><b id="catName">Milo</b></div>
-      <h1 id="headline" data-en="Stay a little." data-zh="来，摸一会儿猫。">Stay a little.</h1>
-      <p class="how" data-zh="轻轻拖动手指或鼠标，听听它的呼噜声。" data-en="Stroke with your finger or mouse to hear a purr.">Stroke with your finger or mouse to hear a purr.</p>
+      <span id="editionNo">01 / 06</span><b id="catName">Milo</b></div>
+      <h1 id="headline">FreeCat</h1>
+      <p class="how" data-zh="轻轻滑动摸猫，打开声音听它呼噜。" data-en="Stroke gently. Turn on sound for a purr."></p>
     </div>
 
     <div class="stage real-photo" id="stage">
       <div class="frame" id="frame">
-        <img id="preview" src="assets/cats/milo-tabby.webp" alt="Milo, curled tabby cat real photograph" fetchpriority="high" decoding="async" width="1024" height="1024">
-        <canvas id="cat" tabindex="0" role="button" aria-label="Pet the cat: drag to stroke, arrows move, Space or Enter to pet" hidden></canvas>
+        <img id="preview" src="art/sunny.webp" fetchpriority="high" width="1120" height="1120" alt="AI · Sunny">
+        <canvas id="cat" tabindex="0" aria-keyshortcuts="Enter Space ArrowUp ArrowDown ArrowLeft ArrowRight" role="button" aria-label="Pet the cat: drag to stroke, arrows move, Space or Enter to pet" hidden></canvas>
         <div class="credit-pill">
-          <span id="photoCredit">Real photo · Milo · Sonkiki</span>
-          <a id="photoSource" href="https://commons.wikimedia.org/wiki/File:Cat-sleeping-curled-up.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 ↗</a>
+          <span id="photoCredit">AI · Sunny</span>
+          <a id="photoSource" hidden href="https://commons.wikimedia.org/wiki/File:Cat-sleeping-curled-up.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 ↗</a>
         </div>
       </div>
     </div>
@@ -796,7 +837,7 @@ footer{font-size:13px;padding-bottom:14px}
     </div>
     <div class="room-end">
       <span data-en="Keyboard · Arrows to move, Space or Enter to pet" data-zh="键盘操作 · 方向键移动，空格或回车轻抚">Keyboard · Arrows to move, Space or Enter to pet</span>
-      <button id="shareCat" data-en="Share this cat ↗" data-zh="分享这只猫 ↗" type="button">Share this cat ↗</button>
+      <button id="shareCat" data-en="Copy cat link" data-zh="复制猫咪链接" type="button">Copy cat link</button>
     </div>
     <aside class="creator-bar" aria-label="Creator contact">
       <div class="creator-id">
@@ -943,9 +984,24 @@ const CATS=[
     earZone:[.16,.14,.09,.12],
     faceProtect:[.18,.40,.13,.16]
   }
+,
+{
+  id:'sunny', src:'art/sunny.webp', thumb:'art/thumb.webp', real:false, studio:false,
+  aspect:'1 / 1', name:{en:'Sunny',zh:'小麦'}, author:'', licenseLabel:'', sourceUrl:'',
+  home:[.48,.26],
+  regions:[
+    ['head',.46,.345,.255,.19,.68,.82],
+    ['back',.79,.422,.235,.151,.9,1.05],
+    ['flank',.496,.582,.326,.155,.82,.95],
+    ['paws',.431,.776,.239,.147,.60,.66],
+    ['ear',.29,.182,.068,.092,.54,.60],
+    ['ear',.628,.175,.072,.092,.54,.60]
+  ],
+  breathZone:[.69,.51,.266,.19],earZone:[.283,.18,.08,.10],faceProtect:[.46,.386,.19,.10]
+}
 ];
 const ROOM_CATS=CATS.map(c=>c.src);
-const PHOTO_CAT=0;
+const PHOTO_CAT=5;
 const PART_NAMES={
   head:{en:'head',zh:'头部'},
   back:{en:'back',zh:'背部'},
@@ -1383,6 +1439,15 @@ function fit(){
   if(!w||!h)return;
   const d=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1200000/(w*h)));
   const rw=Math.max(1,Math.round(w*d)),rh=Math.max(1,Math.round(h*d));
+  // A resized canvas is transparent until the next successful frame.
+  
+  if(cv.width!==rw||cv.height!==rh){
+    lastPaint=0;
+    if(currentCat()===CATS[PHOTO_CAT]){
+      preview.hidden=false;
+      cv.style.opacity='0';
+    }
+  }
   if(cv.width!==rw)cv.width=rw;
   if(cv.height!==rh)cv.height=rh;
   if(isFramed){
@@ -1401,7 +1466,7 @@ function draw(t){
   if(!image||failed||!visible||document.hidden)return;
   const activeInteraction=pressed||strength>.004||trail.length>0||Math.hypot(...delta)>.001;
   // Full frame rate while petting; calm ~28fps pacing while only gently breathing at rest.
-  if(!activeInteraction&&lastPaint&&t-lastPaint<36){
+  if(cv.style.opacity!=='0'&&!activeInteraction&&lastPaint&&t-lastPaint<36){
     if(needsFrame())wake();
     return;
   }
@@ -1419,6 +1484,10 @@ function draw(t){
   trail=motion.matches?[]:trail.filter(m=>t-m.time<trailLife());
   if(rendererMode==='webgl'&&gl)drawWebGL(t);
   else if(ctx)draw2D(t);
+  if(!failed){
+    cv.style.opacity='1';
+    preview.hidden=true;
+  }
   const activeDot=pressed||purring;
   $('dot').classList.toggle('live',activeDot);
   if(needsFrame())wake();else last=0;
@@ -1463,7 +1532,10 @@ function load(src,revoke=false,catIndex=null){
     if(id===loadId)stage.setAttribute('aria-busy','false');
     if(revoke)URL.revokeObjectURL(src);
   };
-  const fail=()=>{if(id!==loadId)return;if(!image)preview.hidden=true;say(image?'Could not open the image. Your previous cat is still here. / 图片无法打开，已保留原猫咪。':'Sample unavailable. Choose a local photo. / 素材无法加载，请选择本地图片。',true)};
+  const fail=()=>{if(id!==loadId)return;if(!image){
+    preview.hidden=true;
+    stage.classList.add('unavailable');
+  }say(image?'Could not open the image. Your previous cat is still here. / 图片无法打开，已保留原猫咪。':'Sample unavailable. Choose a local photo. / 素材无法加载，请选择本地图片。',true)};
   im.onload=()=>{try{
     if(id!==loadId)return;
     const c=document.createElement('canvas'),ratio=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight));
@@ -1479,7 +1551,7 @@ function load(src,revoke=false,catIndex=null){
     roomPhotoCredit();
     renderSwatches();
     if(failed){fallback();return}
-    cv.hidden=false;preview.hidden=true;$('reset').disabled=false;
+    cv.hidden=false;preview.hidden=currentCat()!==CATS[PHOTO_CAT];$('reset').disabled=false;
     reset();fit();
     say('Ready to pet / 可以开始抚摸');
   }catch{fail()}finally{release()}};
@@ -1570,8 +1642,9 @@ try{
 }catch{}
 soundMuted=roomPrefs.muted===true;
 try{const shared=localStorage.getItem('freecat.ui.lang');if(['zh','en'].includes(shared))roomPrefs.lang=shared}catch{}
-let roomLang=['zh','en'].includes(roomPrefs.lang)?roomPrefs.lang:(navigator.language.toLowerCase().startsWith('zh')?'zh':'en');
+let roomLang=['zh','en'].includes(roomPrefs.lang)?roomPrefs.lang:'zh';
 let roomNight=typeof roomPrefs.night==='boolean'?roomPrefs.night:matchMedia('(prefers-color-scheme:dark)').matches;
+try{const d=localStorage.getItem('freecat.ui.dark');if(d!==null)roomNight=d==='true'}catch{}
 function roomSave(){
   if(canReadPrefs){
     try{
@@ -1593,7 +1666,7 @@ function renderSwatches(){
       b.className='swatch';
       b.dataset.catIndex=String(idx);
       const im=document.createElement('img');
-      im.src=cat.thumb;
+      im.src=cat.thumb; im.onerror=()=>{im.onerror=null;im.src='art/logo.webp'};
       im.width=44;im.height=44;
       im.alt='';
       im.decoding='async';
@@ -1608,10 +1681,11 @@ function renderSwatches(){
       const label=document.createElement('span');
       label.className="swatch-name";
       b.append(label);
-      wrap.append(b);
+      if(idx===PHOTO_CAT)wrap.prepend(b);else wrap.append(b);
     });
   }
-  [...wrap.children].forEach((b,idx)=>{
+  [...wrap.children].forEach(b=>{
+    const idx=Number(b.dataset.catIndex);
     const cat=CATS[idx];
     b.setAttribute('aria-pressed',String(selectedCat===idx));
     const kind=cat.real?(roomLang==='zh'?'真实摄影':'Real photo'):(roomLang==='zh'?'虚拟猫咪':'Virtual cat');
@@ -1623,10 +1697,14 @@ function renderSwatches(){
 }
 
 function roomPhotoCredit(){
+  const who=currentCat()?.name[roomLang];
+  $('headline').textContent=who?L('摸摸'+who,'Pet '+who):L('摸摸你的猫','Pet your cat');
+  $('stage').dataset.cat=currentCat()?.id||'local';
+  $('stage').classList.remove('unavailable');
   const cat=currentCat();
   $('catName').textContent=cat?cat.name[roomLang]:L('本地照片','Local photo');
-  $('editionNo').textContent=cat?'0'+(selectedCat+1)+' / 05':'LOCAL';
-  $('shareCat').textContent=cat?L('分享这只猫 ↗','Share this cat ↗'):L('分享公开房间 ↗','Share room only ↗');
+  $('editionNo').textContent=cat?String(selectedCat===PHOTO_CAT?1:selectedCat+2).padStart(2,'0')+' / 06':'LOCAL';
+  $('shareCat').textContent=cat?L('复制猫咪链接','Copy cat link'):L('复制公开猫咪链接','Copy public cat link');
   const creditEl=$('photoCredit'),srcEl=$('photoSource');
   if(!cat){
     const label=roomLang==='zh'?'你的本地照片':'Your local photo';
@@ -1643,7 +1721,7 @@ function roomPhotoCredit(){
     srcEl.hidden=false;
     preview.alt=label;
   }else{
-    const label=roomLang==='zh'?`AI 生成虚拟猫咪 · ${cat.name.zh}`:`AI-generated virtual cat · ${cat.name.en}`;
+    const label=roomLang==='zh'?`AI 插画 · ${cat.name.zh}`:`AI illustration · ${cat.name.en}`;
     creditEl.textContent=label;
     srcEl.hidden=true;
     preview.alt=label;
@@ -1664,11 +1742,11 @@ function roomSound(){
 function L(zh,en){return roomLang==='zh'?zh:en}
 function roomRender(){
   $('notice').textContent='';
-  document.title=L('FreeCat · 实景撸猫室与呼噜声','FreeCat — Stay a little');
-  document.querySelector('meta[name=description]').content=L('轻抚照片中的猫咪，切换五只猫，聆听呼噜声。可选本地照片，仅在浏览器中处理。','Pet five cats and listen to a purr. Choose a local photo for private, in-browser play.');
+  document.title=L('FreeCat · 全球猫咪乐园','FreeCat · Cat room');
+  document.querySelector('meta[name=description]').content=L('轻抚六只猫咪或自己的本地照片。','Pet six cats or choose a local photo.');
   $('language').setAttribute('aria-label',L('EN · Switch to English','切换到中文'));
   document.querySelector('.primary-nav').setAttribute('aria-label',L('主要导航','Main navigation'));
-  document.querySelector('.sanctuary').setAttribute('aria-label',L('实景撸猫室','Interactive cat room'));
+  document.querySelector('.sanctuary').setAttribute('aria-label',L('互动撸猫室','Interactive cat room'));
   document.querySelector('.creator-bar').setAttribute('aria-label',L('联系作者','Creator contact'));
   document.documentElement.lang=roomLang==='zh'?'zh-CN':'en';
   document.body.classList.toggle('night',roomNight);
@@ -1690,7 +1768,7 @@ function roomRender(){
 }
 
 $('language').onclick=()=>{roomLang=roomLang==='zh'?'en':'zh';roomRender();roomSave();try{localStorage.setItem('freecat.ui.lang',roomLang)}catch{}};
-$('night').onclick=()=>{roomNight=!roomNight;roomRender();roomSave()};
+$('night').onclick=()=>{roomNight=!roomNight;try{localStorage.setItem('freecat.ui.dark',String(roomNight))}catch{};roomRender();roomSave()};
 $('defaultCat').onclick=()=>{load(CATS[PHOTO_CAT].src,false,PHOTO_CAT);closeOptions(true)};
 $('nextCat').onclick=()=>{const next=selectedCat===null?PHOTO_CAT:(selectedCat+1)%CATS.length;load(CATS[next].src,false,next)};
 $('file').addEventListener('change',()=>{closeOptions(true)});
@@ -1716,14 +1794,14 @@ document.addEventListener('click',e=>{
  if(!btn)return;
  if(btn.dataset.copyWechat)copyPublic('AIPMAndy',true);
  else{
-  const url=new URL(location.protocol==='file:'?document.querySelector('link[rel=canonical]')?.href||location.href:location.href);
+  const url=new URL(location.href);
   url.search='';url.hash=btn.dataset.share||'';
   copyPublic(url.href);
  }
 });
 
 $('shareCat').onclick=()=>{
- const url=new URL(location.protocol==='file:'?document.querySelector('link[rel=canonical]').href:location.href);url.search='';url.hash=currentCat()?'cat-'+(selectedCat+1):'';
+ const url=new URL(location.href);url.search='?via=cat';url.hash='cat-'+(currentCat()?selectedCat+1:1);
  copyPublic(url.href);
 };
 new MutationObserver(roomSound).observe(soundButton,{attributes:true,attributeFilter:['aria-pressed']});
@@ -1737,12 +1815,255 @@ document.addEventListener('click',e=>{if(disclosure.open&&!disclosure.contains(e
 roomRender();
 if(!initRenderer())fallback();
 function openSharedCat(){
-  const idx=Number(location.hash.match(/^#cat-([1-5])$/)?.[1])-1;
+  const idx=Number(location.hash.match(/^#cat-([1-6])$/)?.[1])-1;
   const start=CATS[idx]?idx:PHOTO_CAT;
   load(CATS[start].src,false,start);
 }
 openSharedCat();
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#cat-'))openSharedCat()});
 </script>
-</body>
+<script>
+/* A result may link only to this project's public route and presets.
+   No tracker, storage, form submission or access to the user's clipboard. */
+(() => {
+  'use strict';
+  const project = 'FreeCat';
+  const find = selector => document.querySelector(selector);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const L = (zh, en) => document.documentElement.lang.startsWith('zh') ? zh : en;
+  const query = new URLSearchParams(location.search);
+  const origin = query.get('via');
+  let shared = false;
+  let activated = false;
+  function record(stage) {
+    const source = shared ? 'shared' : document.referrer && !document.referrer.startsWith(location.origin + '/') ? 'external' : 'direct';
+    window.dispatchEvent(new CustomEvent('freekit:stage', {detail:{project, source, stage}}));
+  }
+  function activate() {
+    if (activated) return;
+    activated = true;
+    record('activated');
+  }
+  function node(tag, cls, label) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (label) el.textContent = label;
+    return el;
+  }
+  function action(label, run, cls = 'kit-action') {
+    const btn = node('button', cls, label);
+    btn.type = 'button';
+    btn.addEventListener('click', run);
+    return btn;
+  }
+  function link(via, hash = '', run = '') {
+    const url = new URL(location.href);
+    url.search = '';
+    url.hash = hash;
+    url.searchParams.set('via', via);
+    if (run) url.searchParams.set('run', run);
+    return url.href;
+  }
+  function landing(parent, valid, message) {
+    if (!origin) return;
+    shared = valid;
+    const tip = node('p', 'kit-landing', valid ? message :
+      L('这条分享链接不完整。可以从本页重新开始。','This link is incomplete. Start again on this page.'));
+    parent.prepend(tip);
+    const translate = () => {
+      tip.textContent = valid ? received() :
+        L('这条分享链接不完整。可以从本页重新开始。','This link is incomplete. Start again on this page.');
+    };
+    languageChanges.push(translate);
+  }
+  const languageChanges = [];
+  const service = {
+  "name": [
+    "个人 AI + IP 陪跑",
+    "AI for creators"
+  ],
+  "scope": [
+    "讨论宠物账号的内容定位和选题流程，不需要提供私人照片。",
+    "Explore positioning and topic planning for a pet channel. No personal photos needed."
+  ],
+  "context": [
+    "例如，宠物作者没有固定栏目",
+    "Example: a pet creator needs a format"
+  ],
+  "outcome": [
+    "例如，一份系列选题表",
+    "Example: a series outline"
+  ]
+};
+  const offer = () => L(...service.name);
+  function modal(title) {
+    const dialog = node('dialog', 'kit-dialog');
+    dialog.setAttribute('aria-labelledby','kit-dialog-heading');
+    const header = node('div','kit-header');
+    const heading = node('h2','',title);
+    heading.id = 'kit-dialog-heading';
+    const close = action(L('关闭','Close'), () => dialog.close(), 'kit-dismiss');
+    header.append(heading, close);
+    const note = node('p','kit-note');
+    note.setAttribute('role','status');
+    const area = node('textarea','kit-preview');
+    area.readOnly = true;
+    area.rows = 4;
+    area.setAttribute('aria-label', L('待复制的内容','Text to copy'));
+    area.addEventListener('focus', () => area.select());
+    dialog.append(header);
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    document.body.append(dialog);
+    async function copy(value, stage, fallback = area) {
+      note.textContent = '';
+      try {
+        await navigator.clipboard.writeText(value);
+        note.textContent = stage === 'id_copied' ? L('微信号已复制。','WeChat ID copied.')
+          : stage === 'brief_copied' ? L('简报已复制。请自行粘贴发送，本站没有代发。','Brief copied. Paste and send it yourself. Nothing was sent here.')
+          : L('已复制。可以粘贴给朋友。','Copied. Paste it in a message to a friend.');
+        record(stage);
+      } catch {
+        fallback.focus();
+        fallback.select();
+        note.textContent = L('无法自动复制，请长按选中文字或用快捷键复制。','Copy blocked. Long-press the selection or use your copy shortcut.');
+      }
+    }
+    return {dialog, note, area, copy};
+  }
+  function share(data) {
+    const {dialog, note, area, copy} = modal(data.title);
+    area.value = data.text + '\n' + data.url;
+    area.rows = data.text.length>160 ? 8 : 4;
+    const buttons = node('div','kit-actions');
+    buttons.append(action(L('复制全文','Copy text and link'),()=>copy(area.value,'share_copied')));
+    const linkLabel = node('label','kit-label',L('公开链接','Public link'));
+    const linkField = node('input','kit-url');
+    linkLabel.append(linkField);
+    linkField.readOnly = true;
+    linkField.value = data.url;
+    linkField.setAttribute('aria-label',L('公开链接','Public link'));
+    linkField.addEventListener('focus',()=>linkField.select());
+    buttons.append(action(L('只复制链接','Copy link only'),()=>copy(data.url,'link_copied',linkField)));
+    if (typeof navigator.share === 'function') {
+      buttons.append(action(L('系统分享','Share…'), async()=>{
+        try {
+          await navigator.share({title:data.title, text:data.text, url:data.url});
+          record('share_sheet_returned');
+          note.textContent = L('已返回。接收状态请在所选应用查看。','Back here. Check delivery in the app you chose.');
+        } catch (err) {
+          note.textContent = err.name === 'AbortError' ? L('已取消。','Cancelled.') :
+            L('系统分享不可用，可以复制链接。','Sharing unavailable. Copy the link instead.');
+        }
+      }));
+    }
+    dialog.append(node('p','kit-policy',data.guard), area, linkLabel, buttons, note);
+    dialog.showModal();
+    record('share_preview');
+  }
+  function consult() {
+    const {dialog, note, area, copy} = modal(offer());
+    const idLine = node('div','kit-actions');
+    const id = node('input','kit-id');
+    id.value = 'AIPMAndy';
+    id.readOnly = true;
+    id.setAttribute('aria-label',L('Andy 的微信号','Andy’s WeChat ID'));
+    const idCopy = action(L('复制微信号','Copy WeChat ID'),()=>copy(id.value,'id_copied',id));
+    idLine.append(id,idCopy);
+    const field = (text, prompt, max) => {
+      const input = node('input','kit-field');
+      input.type = 'text';
+      input.maxLength = max;
+      input.autocomplete = 'off';
+      input.placeholder = prompt;
+      input.required = true;
+      input.setAttribute('aria-describedby','kit-field-error');
+      const label = node('label','kit-label',text);
+      label.append(input);
+      dialog.append(label);
+      return input;
+    };
+    const official = node('a','kit-official',L('在官网了解服务 ↗','Services on Andy’s site ↗'));
+    official.href = 'https://metaver.vip/services';
+    official.target = '_blank';
+    official.rel = 'noopener noreferrer';
+    dialog.append(node('p','kit-policy',L(...service.scope)),official,
+      node('p','kit-privacy',L('服务范围、价格和交付时间需另行确认。先复制微信号，再准备简报。','Scope, price and timing require confirmation. Copy the WeChat ID first, then prepare your brief.')),idLine,
+      node('p','kit-privacy',L('仅在本页整理。请勿填写姓名、账号、健康或财务数据。','Draft stays on this page. Omit personal details, account, health and financial data.')));
+    const context = field(L('谁遇到了什么问题？','Who needs help and with what?'),L(...service.context),100);
+    const outcome = field(L('希望交付什么？','What should be delivered?'),L(...service.outcome),120);
+    const error = node('p','kit-error');
+    error.id = 'kit-field-error';
+    error.setAttribute('role','alert');
+    area.hidden = true;
+    const prepare = action(L('预览咨询简报','Preview brief'),()=>{
+      const invalid = [context,outcome].find(input=>Array.from(input.value.trim()).length<3);
+      if (invalid) {
+        error.textContent = L('请具体描述这一项，至少 3 个字符。','Describe this item in at least 3 characters.');
+        invalid.setAttribute('aria-invalid','true');
+        invalid.focus();
+        return;
+      }
+      area.value = [project+' · '+offer(), L('场景','Context')+' — '+context.value.trim(),
+        L('交付目标','Deliverable')+' — '+outcome.value.trim(),
+        L('请确认是否适合、费用和交付时间。','Please confirm fit, fees and delivery time.'),
+        shared ? L('来自公开分享','Via shared example') : L('来自开源站','Via project site')].join('\n');
+      area.hidden = send.hidden = false;
+      area.focus();
+      record('brief_preview');
+    });
+    const send = action(L('复制简报，自行发送','Copy brief to send yourself'),()=>copy(area.value,'brief_copied'));
+    send.hidden = true;
+    for (const input of [context,outcome]) input.addEventListener('input',()=>{
+      input.removeAttribute('aria-invalid');
+      area.hidden = send.hidden = true;
+      error.textContent = note.textContent = area.value = '';
+    });
+    dialog.append(error, prepare, area, send, note);
+    dialog.showModal();
+    record('consult_opened');
+  }
+  function result(parent, cls, content, shareLabel, getData, id = 'kit-result') {
+    const box = node('div','kit-result '+cls);
+    box.id = id;
+    const actions = node('div','kit-actions');
+    const sharing = action(shareLabel(),()=>share(getData()),'kit-share');
+    const inquiry = action('',consult,'kit-consult');
+    const translate = () => {
+      sharing.textContent = shareLabel();
+      inquiry.textContent = L('咨询 · ','Ask about ')+offer();
+    };
+    translate();
+    languageChanges.push(translate);
+    actions.append(sharing,inquiry);
+    box.append(content, actions);
+    parent.append(box);
+    return box;
+  }
+  /* Project-specific task and public result */
+  const received = () => L('朋友留了一只猫给你。轻触它，或用空格键。','A cat is waiting for you. Stroke it or press Space.');
+  const sharedCat = location.hash.match(/^#cat-([1-6])$/);
+  landing(find('.stage-heading'),origin==='cat' && !!sharedCat,received());
+  const content = node('div','kit-card-title');
+  const isLocal = () => !find('#catSwatches [aria-pressed="true"]');
+  const catNumber = () => isLocal()?1:Number(find('#catSwatches [aria-pressed="true"]').dataset.catIndex)+1;
+  const update = () => {
+    content.textContent = isLocal() ? L('照片留在本机。邀请卡将使用第一只公开猫咪。','Your photo stays here. The invitation uses the first public cat.') :
+      L('给朋友留一张猫咪邀请卡 · ','A cat invitation · ')+find('#catName').textContent;
+  };
+  const panel = result(find('.room-end'),'kit-cat',content,()=>L('预览邀请卡','Preview invitation'),()=>({
+    title:L('猫咪邀请卡','A cat invitation'),
+    text:'FreeCat · '+(isLocal()?L('送你一段摸猫的时间。','Take a moment with a cat.'):
+      find('#catName').textContent+L(' 等你来摸摸。',' is waiting for you.'))+'\n'+L('轻轻拖动，想听呼噜声再开声音。','Stroke gently. Turn on sound if you want to hear a purr.'),
+    url:link('cat','cat-'+catNumber()),guard:L('只会分享内置猫咪链接，不含照片或本地设置。','Only a built-in cat link is shared. Photos and settings stay private.')
+  }));
+  new MutationObserver(update).observe(find('#catName'),{childList:true,subtree:true,characterData:true});
+  find('#cat').addEventListener('pointerdown',()=>{if(pressed)activate()});
+  find('#cat').addEventListener('keydown',()=>{if(pressed)activate()});
+  languageChanges.push(update);
+  update();
+  new MutationObserver(()=>languageChanges.forEach(fn=>fn())).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  record('opened');
+})();
+</script>
+<script src="cottage.js?v=3"></script></body>
 </html>
