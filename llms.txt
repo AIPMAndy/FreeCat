@@ -12,7 +12,7 @@
 ## 这是什么
 
 面向全球爱猫人的免费开源本地优先云撸猫应用：WebGL 触感撸猫与真实呼噜声、20 品种图鉴、视觉特征匹配、猫咪日记、科学养猫指南与互动问答（中英双语，无需注册或 API Key）。
-在线撸猫https://aipmandy.github.io/FreeCat/ · 经典首页https://aipmandy.github.io/FreeCat/index.html#pet · 素材溯源docs/room-media.md · 品种图鉴来源docs/atlas-photography.md · 路线图ROADMAP.md · AI 酋长 Andyhttps://metaver.vip/ · 微信 AIPMAndy
+在线撸猫https://aipmandy.github.io/FreeCat/ · 经典首页https://aipmandy.github.io/FreeCat/index.html#pet · 素材溯源docs/room-media.md · 品种图鉴来源docs/atlas-photography.md · 路线图ROADMAP.md · AI酋长Andyhttps://metaver.vip/ · 微信 AIPMAndy
 
 ## 主要页面
 
