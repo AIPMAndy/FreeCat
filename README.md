@@ -2,7 +2,7 @@
 
 **面向全球爱猫人的免费开源本地优先云撸猫应用**：WebGL 触感撸猫与真实呼噜声、20 品种图鉴、视觉特征匹配、猫咪日记、科学养猫指南与互动问答（中英双语，无需注册或 API Key）。
 
-[在线撸猫](https://aipmandy.github.io/FreeCat/) · [经典首页](https://aipmandy.github.io/FreeCat/index.html#pet) · [素材溯源](docs/room-media.md) · [品种图鉴来源](docs/atlas-photography.md) · [路线图](ROADMAP.md) · [AI 酋长 Andy](https://metaver.vip/) · 微信 `AIPMAndy`
+[在线撸猫](https://aipmandy.github.io/FreeCat/) · [经典首页](https://aipmandy.github.io/FreeCat/index.html#pet) · [素材溯源](docs/room-media.md) · [品种图鉴来源](docs/atlas-photography.md) · [路线图](ROADMAP.md) · [AI酋长Andy](https://metaver.vip/) · 微信 `AIPMAndy`
 
 **A world for cat lovers.** A free, local-first web app for people who live with cats, are considering adoption, or simply love cats from afar. Start with a virtual cat you can pet; explore, identify visual traits, collect, learn responsible care, and play.
 
@@ -71,7 +71,7 @@ Priority: actual mobile and desktop tests; WebGL/WASM fur performance; accessibi
 
 MIT for original software in this release. External linked references retain their own rights. No third-party reference-site code or images are included. The initial virtual cat is inspired by the general concept of petting a cat online, not a source-code clone.
 
-By **AI 酋长 Andy · 星觉科技** — [在线撸猫](https://aipmandy.github.io/FreeCat/) · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/) · 微信 `AIPMAndy` · [GitHub](https://github.com/AIPMAndy)
+By **AI酋长Andy · 星觉科技** — [在线撸猫](https://aipmandy.github.io/FreeCat/) · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/) · 微信 `AIPMAndy` · [GitHub](https://github.com/AIPMAndy)
 
 ## Validation
 
@@ -137,4 +137,4 @@ The tactile engine uses a single-pass **WebGL displacement shader** (with automa
 
 ---
 
-**AI 酋长 Andy · 星觉科技** — [在线撸猫](https://aipmandy.github.io/FreeCat/) · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/) · 微信 `AIPMAndy` · [GitHub](https://github.com/AIPMAndy)
+**AI酋长Andy · 星觉科技** — [在线撸猫](https://aipmandy.github.io/FreeCat/) · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/) · 微信 `AIPMAndy` · [GitHub](https://github.com/AIPMAndy)
