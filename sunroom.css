@@ -1,0 +1,335 @@
+/* Photo-first layout for FreeCat. */
+body:is(.lounge,.guide){
+ --bg:#fcfbf8;--ink:#252c29;--line:#e5e6e1;--muted:#646a63;--accent:#266352;--soft:#e9f1ea;--surface:#fff;
+ --panel:var(--surface);--fg:var(--ink);--gold:var(--accent);--kit-accent:var(--accent);--kit-soft:var(--soft);
+ background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased
+}
+body:is(.night,.dark){
+ --ink:#f7f5e9;--bg:#171e1b;--line:#39463e;--muted:#c3cbc1;--surface:#212b26;--soft:#303f36;--accent:#a9dec5;color-scheme:dark
+}
+body :is(.fc-guide,.fc-directory,.fc-path){--body:var(--ink);--edge:var(--line);--note:var(--muted);--paper:var(--surface);--link:var(--accent)}
+body .top .brand{font:700 27px/1 Georgia,serif;letter-spacing:-1px;gap:10px}
+body .top .brand img{border-radius:50%;object-fit:cover;box-shadow:none}
+body .top :is(#night,#theme,#language){border:1px solid var(--line);background:transparent;font-size:14px;font-weight:550}
+body .top #night{font-size:0;width:44px;padding:0}
+body .top #night:before{content:"☾";font:22px/1 Georgia}
+body.night .top #night:before{content:"☼"}
+body :is(.primary-nav,#worldNav)>:is(a,button){position:relative;font-weight:520;letter-spacing:.01em}
+body :is(.primary-nav,#worldNav)>[aria-current=page]{background:transparent;color:var(--ink);font-weight:720}
+body :is(.primary-nav,#worldNav)>[aria-current=page]:after{
+ content:"";position:absolute;left:calc(50% - 11px);right:calc(50% - 11px);bottom:2px;height:3px;border-radius:4px;background:var(--accent)
+}
+body .top{border:0}
+body .brand img{object-fit:cover}
+body :is(button,summary,a){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body #stage .frame{border-radius:28px;box-shadow:0 12px 26px #28191913}
+#stage .credit-pill{font-size:11px;padding:1px 10px!important;background:#1d211ed9}
+#stage .pat-hint{font-weight:560;box-shadow:none;pointer-events:none}
+body #headline{margin:8px 0;font-family:"Songti SC","STSong",Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+body #desktopCaption{margin:0;min-height:36px}
+body .dock{gap:13px}
+body .dock .controls{order:0;display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr) auto;gap:9px}
+body .dock .controls :is(button,summary){justify-content:center;gap:7px;min-height:50px;font-size:15px;border-radius:16px;margin:0}
+body.lounge .controls #sound:not(:disabled){color:white;background:#255d49;border:0;box-shadow:0 5px 13px #255d491f;transition:background .18s}
+body.lounge .controls #sound[aria-pressed=true]{background:#9c432c}
+body .controls #sound:before{content:"";width:16px;height:18px;display:inline-block;background:linear-gradient(currentColor,currentColor) 0 50%/2px 28%,linear-gradient(currentColor,currentColor) 25% 50%/2px 72%,linear-gradient(currentColor,currentColor) 50% 50%/2px 100%,linear-gradient(currentColor,currentColor) 75% 50%/2px 61%,linear-gradient(currentColor,currentColor) 100% 50%/2px 30%;background-repeat:no-repeat;flex:none}
+body.lounge .controls #options summary{min-width:64px}
+body.lounge .controls #options .options{z-index:20;max-height:58svh;overscroll-behavior:contain;overflow-y:auto}
+body .dock .options :is(button,a){min-height:44px;font-size:14px}
+body .dock .purr-help:not([hidden]){order:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:-10px 0}
+#purrFallback{min-width:0;max-width:100%}
+#purrFallback summary{cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--accent);min-height:44px;font-weight:600}
+#purrFallback summary::after{content:"⌄";font-size:14px}
+#purrFallback[open]{width:100%;flex-basis:100%}
+#purrFallback[open] summary::after{transform:rotate(180deg)}
+#purrFallback summary::-webkit-details-marker{display:none}
+#purrFallback summary>span{pointer-events:none}
+.native-player{border-radius:14px;padding:12px;background:var(--soft)}
+.native-player p{margin:0 0 10px}
+.native-player a{display:flex;min-height:44px;align-items:center;color:var(--accent)}
+.native-player audio{display:block;width:100%;max-width:100%;height:48px}
+#classicPurr{margin:4px 0}
+body .cat-tabs{order:2;display:flex;justify-content:flex-start;align-items:center;gap:18px}
+body .cat-tabs button{background:transparent;padding:0;min-height:40px;border:0;font-size:14px;font-weight:600;color:var(--muted);border-radius:0}
+body .cat-tabs [aria-pressed=true]{color:var(--accent);font-weight:750;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+body #catSwatches{order:3;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:13px;justify-items:start}
+body #catSwatches .swatch{max-width:none;gap:0;grid-template-rows:auto;position:relative;overflow:visible;padding:0;min-height:0}
+body #catSwatches .swatch img{aspect-ratio:1.62;object-fit:cover;object-position:50% 49%;outline:0;border-radius:15px;filter:none}
+body #catSwatches .swatch[aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:2px}
+body #catSwatches .swatch[hidden]{display:none!important}
+body .swatch .swatch-name{position:absolute;bottom:5px;left:5px;color:white;line-height:1.4;border-radius:9px;font-size:12px;background:#1a1b17bf;padding:3px 8px;max-width:92%;overflow-wrap:anywhere}
+body #catSwatches .swatch[aria-pressed=true] .swatch-name{background:#225844}
+body .dock .swatches{margin:0 0 6px}
+body .room-end{border:0;padding:3px 0 12px}
+body .room-end .kit-result .kit-actions{display:flex;align-items:center;gap:16px}
+body .room-end :is(.kit-result .kit-share,#shareCat){font-weight:550;color:var(--accent);font-size:14px;min-height:44px}
+body .room-end .kit-share{background:transparent!important;flex:none}
+.garden a img,.fc-sections img{object-fit:cover;box-shadow:none}
+body .garden a{gap:9px;font-weight:650}
+.garden small a{display:inline}
+.garden small{display:flex;align-items:center}
+body .fc-welcome,#directory .fc-welcome{border-radius:26px;background:var(--soft);grid-template-columns:minmax(0,1fr) minmax(0,49%);margin-top:20px}
+.fc-welcome .fc-cta a:first-child{background:var(--accent);color:var(--bg)}
+#directory .fc-welcome h1{letter-spacing:-.04em;font-family:Georgia,"Songti SC",serif}
+.fc-welcome figure img{object-position:48% 49%}
+.fc-welcome .fc-cta a{text-underline-offset:5px}
+body.guide:not(.dark) #directory .fc-sections a{border:0;box-shadow:0 6px 23px #2f3f3109}
+body .fc-sections a{background:var(--surface);padding:0;gap:16px;border-radius:18px}
+#directory .fc-sections a img{width:36%;height:100%;max-width:144px;aspect-ratio:1.14;object-fit:cover;align-self:stretch;border-radius:18px 0 0 18px}
+body .fc-sections a div{padding:15px 11px 15px 0}
+.fc-guide{margin:28px 0 8px}
+.fc-guide h2,.fc-sections strong{font-weight:680}
+body #hub{margin:20px 0 24px}
+body.guide #hub header.chapter{background:var(--soft);border:0;grid-template-columns:1.25fr 1fr;gap:0;min-height:210px;overflow:hidden;border-radius:24px}
+body.guide #hub header.chapter>div{grid-area:1/1;padding:clamp(20px,3vw,42px);justify-self:start}
+body.guide #hub .chapter h1{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.035em;font-family:Georgia,"Songti SC",serif;color:var(--ink)}
+body.guide #hub header.chapter figure{grid-area:1/2;width:100%;height:100%;max-height:none;min-height:214px;aspect-ratio:auto;align-self:stretch;margin:0;position:relative;border-radius:0}
+body.guide #hub header.chapter img{object-fit:cover;object-position:50% 44%;width:100%;height:100%;margin:0;position:absolute;inset:0}
+#hub .chapter figcaption a{color:white;text-decoration:none}
+body #hub .hub-card{border-radius:21px;border:1px solid var(--line);box-shadow:none}
+body #hub :is(input,select,textarea).hub-search,body #hub .hub-form :is(input,textarea,select){background:var(--surface);border-radius:12px}
+body #hub .hub-card button:not(.secondary,.save-cat){border-radius:14px}
+body #hub .hub-alert{background:var(--soft);border:0;border-radius:16px;line-height:1.65;padding:16px 18px}
+body #hub .hub-form{gap:15px}
+#hub .hub-form label>span{font-size:14px}
+body #hub .hub-card h2{font-weight:650;letter-spacing:-.01em}
+#hub .hub-card .hub-check{padding-block:5px}
+body #hub .hub-card button.hub-quiz-option{border-radius:15px;text-align:left;min-height:52px}
+body #hub :is(.hub-portrait,.hub-card):has(#quizBox) .hub-spread:before,#hub .hub-card:has(#randomBox)>h2:before{display:none}
+body.guide #hub .chapter:has(img[hidden]){display:block}
+body.guide #hub .chapter:has(img[hidden]) figure{display:none}
+body .hub-link{color:var(--accent)}
+body #hub:is([data-scene="discover"]){margin:12px auto 26px}
+#hub .atlas-intro{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}
+body.guide #hub .atlas-intro h1{font-size:clamp(27px,3vw,42px);margin:0;letter-spacing:-.035em;color:var(--ink)}
+#hub .atlas-intro a{color:var(--muted);font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+#hub .hub-row:has(#breedSearch){display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,auto) auto;align-items:center;gap:10px;margin:0!important}
+#hub :is(#breedSearch,#breedFilter){height:48px;border:1px solid var(--line);min-width:0;border-radius:15px;background-color:var(--surface);font:inherit;font-size:16px;color:var(--ink);box-shadow:none}
+#hub #breedSearch{width:100%;padding-inline:15px}
+#hub #breedFilter{max-width:100%;padding-left:12px}
+#hub #breedCount{font-size:13px;color:var(--muted);margin:0}
+#hub .atlas-tip{margin:6px 0 14px;color:var(--muted);font-size:13px;line-height:1.55}
+#hub #breedGrid{display:grid;grid-auto-rows:4px;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;align-items:start}
+#hub #breedGrid:has(.portrait:only-child){grid-template-columns:minmax(0,375px);justify-content:center}
+#breedGrid .hub-empty{grid-column:1/-1;grid-row:span 62}
+#hub #breedGrid article.portrait{padding:0;border:none;overflow:visible;background:transparent;box-shadow:none;min-width:0;margin:0;height:auto;border-radius:0;display:block;align-self:start}
+#breedGrid .portrait-body{min-width:0;position:relative}
+#hub .portrait-open{display:block;text-decoration:none;color:var(--ink);min-width:0}
+body #hub .portrait .atlas-frame{border-radius:18px;overflow:hidden;position:relative;width:100%;aspect-ratio:var(--ratio);min-height:0;background:var(--soft);padding:0;margin:0}
+body #hub .portrait .atlas-frame img{object-fit:cover;object-position:center 42%;transition:transform .25s}
+.portrait-open:hover img{transform:scale(1.04)}
+#hub .portrait-name{padding:11px 3px 0}
+body #hub .portrait-name h2{font-size:18px;line-height:1.4;margin:0;color:var(--ink);font-weight:680;text-wrap:pretty}
+#hub .portrait-name span{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}
+#hub button.save-cat{position:absolute;top:8px;right:8px;border-radius:22px;background:#151e1bbd;color:#fff;border:1px solid #fff3;padding:0 11px;font:600 13px/1.4 system-ui;min-height:44px;min-width:44px;backdrop-filter:blur(9px)}
+#hub button.save-cat[aria-pressed=true]{background:#fff8e8;color:#6c4302}
+.cat-stats{display:flex;align-items:center;justify-content:space-between;gap:3px;margin:4px 0 0;padding:0}
+#hub .portrait .cat-stats a{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+.cat-stats a span{font:21px/1 Arial;color:var(--ink)}
+.cat-stats a:hover span{color:var(--accent)}
+#hub .portrait .cat-notes{border-top:1px solid var(--line);margin:0}
+#hub .portrait .cat-notes summary{color:var(--muted);font-size:13px;line-height:1.4;min-height:44px;padding:12px 0;cursor:pointer}
+#hub .portrait .cat-notes p{margin:0 0 8px;font-size:14px}
+#hub .cat-notes figure{margin:0;padding-bottom:6px}
+#hub .cat-notes .atlas-credit a{display:inline-flex;align-items:center;min-height:36px}
+@media(min-width:901px){
+ body :is(.primary-nav,#worldNav)>:is(a,button){font-size:16px;padding-inline:clamp(9px,1.25vw,18px)}
+ body .shell:has(.sanctuary){max-width:1200px}
+ body .sanctuary{grid-template-rows:1fr auto auto auto auto;gap:0 clamp(30px,5vw,88px)}
+ body #stage.stage:has(#frame){max-width:min(100%,68svh)}
+ body .controls button#sound{min-width:140px}
+ .swatches{justify-self:start}
+ body .stage-heading .edition{font-size:15px;letter-spacing:.02em}
+}
+@media(max-width:970px){#hub #breedGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+ body .top{padding:8px 0 1px;gap:2px}
+ body .top .brand{font-size:24px;letter-spacing:-.8px}
+ body .top .brand img{width:35px;height:35px}
+ body .top button:is(#language,#night,#theme){min-width:44px;min-height:44px;border:none;background:transparent}
+ body :is(.primary-nav,#worldNav)>:is(a,button){font-size:15px;min-height:44px;padding:0}
+ body .sanctuary{padding-top:12px}
+ body .stage-heading{margin-bottom:11px}
+ body .stage-heading #headline{font-size:clamp(25px,6.9vw,35px);margin:0;font-weight:680;line-height:1.25}
+ body .stage-heading .how{font-size:13px;text-align:right;margin:0}
+ body #stage.stage:has(#frame){max-width:min(100%,54svh)}
+ body #stage .frame{border-radius:24px}
+ body .dock{gap:8px;padding-top:0}
+ body #desktopCaption{min-height:40px}
+ body .dock .controls{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) auto;gap:8px}
+ body .dock .controls :is(#sound,#nextCat,summary){font-size:15px;padding:8px;min-height:48px}
+ body .dock .purr-help:not([hidden]){margin:0 0 -6px}
+ body #catSwatches{gap:11px}
+ body #catSwatches .swatch{min-height:0}
+ body .cat-tabs button{min-height:44px}
+ .cat-tabs{margin-top:-4px;margin-bottom:-1px}
+ body .cat-tabs{gap:22px}
+ body .room-end{margin-top:6px;padding-top:4px}
+ body .room-end .kit-result .kit-actions{gap:10px}
+ .garden img{aspect-ratio:1.2}
+ body #hub{margin-top:10px}
+ #hub .hub-row:has(#breedSearch){grid-template-columns:minmax(0,1fr) minmax(112px,36%);gap:6px}
+ #hub .hub-row:has(#breedSearch)>label{min-width:0!important}
+ #hub #breedCount{grid-column:1/-1}
+ body.guide #hub .chapter h1{font-size:clamp(23px,5vw,33px)}
+}
+@media(max-width:680px){
+ body .fc-welcome,#directory .fc-welcome{grid-template-columns:1fr;margin-top:8px}
+ #directory .fc-welcome figure{aspect-ratio:1.94;order:-1;min-height:0}
+ #directory .fc-welcome>div{padding:18px}
+ #directory .fc-welcome h1{font-size:clamp(24px,6vw,29px);margin:3px 0 8px}
+ #directory .fc-welcome p{font-size:15px}
+ body.guide #hub header.chapter{margin:4px 0 15px;min-height:0;grid-template-columns:minmax(0,1fr) 36%;border-radius:19px}
+ body.guide #hub header.chapter>div{padding:18px 9px 18px 17px}
+ body.guide #hub header.chapter figure{min-height:140px}
+ body.guide #hub header.chapter h1{font-size:clamp(21px,5.8vw,29px)}
+ body.guide #hub header.chapter p{font-size:14px;line-height:1.55}
+ #hub .chapter .hub-button{padding:9px 12px;font-size:13px}
+ #hub .hub-sections{gap:16px}
+ #hub .hub-card .hub-form:has(#matchResults){display:grid;grid-template-columns:minmax(0,1fr)}
+ #hub #breedGrid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:11px}
+ body #hub .portrait .atlas-frame{border-radius:15px}
+ #hub .portrait-name{padding:8px 2px 0}
+ body #hub .portrait-name h2{font-size:16px}
+ #hub .portrait-name span{font-size:12px}
+ #hub button.save-cat{top:6px;right:6px;min-height:44px;min-width:44px;padding:0 7px;font-size:12px}
+ #hub .portrait .cat-stats a{font-size:13px;gap:2px}
+ .cat-stats a span{font-size:18px}
+ #hub .portrait .cat-notes summary{font-size:12px}
+ #hub .atlas-intro{margin-bottom:9px}
+ #hub .atlas-tip{margin:5px 0 12px;font-size:12px}
+ #hub .atlas-intro a{font-size:13px}
+ #hub .portrait .atlas-missing{display:flex;justify-content:center;align-items:center;font-size:13px;min-height:140px}
+}
+@media(max-width:365px){
+ body :is(.primary-nav,#worldNav)>:is(a,button){font-size:13px}
+ body .dock .controls :is(#sound,#nextCat,summary){font-size:13px;padding:8px 4px}
+ body .dock .controls #options summary{min-width:56px}
+ body .dock .controls #sound{gap:4px}
+ #hub .portrait .cat-stats a{font-size:12px;min-width:40px}
+ body .stage-heading .how{font-size:12px}
+ body #stage .frame{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){.portrait-open:hover img{transform:none}}
+@supports not (grid-auto-rows:4px){#hub #breedGrid{display:block}}
+@supports not (aspect-ratio:1){#breedGrid .portrait .atlas-frame{min-height:156px}}
+#hub #breedGrid:not(.measured){grid-auto-rows:auto;row-gap:15px}
+/* Tappable controls retain their hit area even in compact mode. */
+html body:is(.guide,.lounge) .top :is(button#night,button#theme){font-size:0!important;display:grid;place-content:center;min-width:44px;position:relative;line-height:0}
+html body.lounge .top #night:before{font-size:23px;line-height:1;display:block}
+html body.guide .top #theme svg{height:19px;width:19px}
+body .top .brand img{height:34px;width:34px;border:0}
+body .top .brand{letter-spacing:-1.1px}
+body .top :is(.primary-nav,#worldNav) [aria-current=page]{background:transparent;color:var(--accent)}
+body .stage-heading p.how{font-size:clamp(13px,1.3vw,16px);line-height:1.6;margin-top:0;letter-spacing:0}
+#hub #breedGrid .portrait button.save-cat{color:transparent;font-size:0!important;min-height:44px;min-width:44px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:#15221f8c;box-shadow:none;outline-offset:1px;border:none}
+#hub #breedGrid .portrait button.save-cat:after{content:"";background:white;display:block;height:19px;width:16px;clip-path:polygon(0 3%,100% 3%,100% 100%,50% 77%,0 100%,0 3%,11% 3%,11% 82%,50% 64%,89% 82%,89% 12%,11% 12%,11% 3%)}
+#hub #breedGrid .portrait button.save-cat[aria-pressed=true]{background:#fff5e1}
+#hub #breedGrid .portrait button.save-cat[aria-pressed=true]:after{background:#a54423;clip-path:polygon(0 3%,100% 3%,100% 100%,50% 77%,0 100%);transform:scale(1.08)}
+#hub .portrait .cat-stats a:nth-child(3)>span{font-size:0;position:relative;display:inline-block;width:16px;height:14px;border:1.45px solid currentColor;border-radius:50%;margin-right:2px}
+#hub .portrait .cat-stats a:nth-child(3)>span:after{content:"";position:absolute;bottom:-1px;left:2px;border-left:1px solid currentColor;transform:skewX(-24deg);height:4px;background:var(--bg);width:3px}
+#hub #breedGrid .cat-stats a{justify-content:flex-start;flex:1}
+#hub #breedGrid .cat-stats a:nth-child(2){justify-content:center}
+#hub #breedGrid .cat-stats a:last-child{justify-content:flex-end}
+#hub .portrait .atlas-credit{line-height:1.5;color:var(--muted)}
+body #hub .portrait .atlas-frame[data-photo-state=missing]{display:grid;place-items:center;font-size:13px;padding:13px;text-align:center}
+body #hub .portrait .atlas-frame[data-photo-state=error]{background:var(--soft);display:grid;place-items:center}
+#hub #breedGrid article.portrait .portrait-name span{overflow-wrap:anywhere}
+#hub .hub-row:has(#breedSearch) #breedCount{font-size:13px}
+#hub #breedFilter option:first-child{font-size:14px}
+body #hub .atlas-intro{gap:16px}
+body .dock .controls summary{align-items:center;justify-content:center}
+body .kit-result .kit-actions .kit-consult{font-size:13px}
+body :is(.room-end,.kit-result) .kit-actions .kit-share{flex:0 1 auto;background:transparent;color:var(--accent);border:0;min-width:0;min-height:44px;white-space:normal;font-size:14px}
+body .room-end .kit-result .kit-actions{gap:9px}
+body .room-end{flex-wrap:wrap}
+body .garden a{background:none;color:var(--ink)}
+body .garden small a{display:inline;color:var(--muted);font-size:12px}
+body #hub .chapter figure figcaption a{min-height:0;color:#fff;text-decoration:none}
+body .sanctuary .creator-bar{font-size:13px}
+body .stage-heading #headline{letter-spacing:-.04em}
+body:has(#hub[data-scene=discover]) .fc-path{border-top:1px solid var(--line)}
+body:has(#hub[data-scene=discover]) #hub header.atlas-intro{min-height:44px}
+#stage .pat-hint img{display:none}
+#stage .pat-hint{min-height:32px;padding:5px 12px}
+body .break{word-break:normal}
+@media(min-width:901px){
+ body.lounge .shell{max-width:1230px}
+ body .sanctuary{grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(32px,5vw,72px)}
+ body .sanctuary .stage-heading{align-self:end}
+ body .sanctuary #stage.stage:has(#frame){max-width:min(100%,73svh)}
+ body .sanctuary .garden{grid-area:6/1/7/-1}
+ body .sanctuary .creator-bar{grid-area:7/1/8/-1}
+ body .sanctuary .garden:has(~.creator-bar){margin-top:28px}
+}
+@media(max-width:900px){
+ body .top .brand img{height:34px;width:34px}
+ body.lounge .stage-heading .how{margin:0;font-size:13px}
+ body #desktopCaption{font-size:13px}
+ #hub .hub-row:has(#breedSearch) #breedCount{grid-column:1/-1}
+ body .garden{gap:9px 12px}
+ body .lounge .top{padding:8px 0 0}
+ body.lounge .room-end .kit-result .kit-actions{gap:6px;justify-content:space-between}
+ body .room-end .kit-result .kit-actions .kit-share{font-size:13px;padding:0}
+ body .room-end .kit-result .kit-actions .kit-consult{font-size:12px}
+ #hub .portrait .cat-stats a:lang(en){font-size:12px;min-width:0}
+ #hub .portrait .cat-notes summary{overflow-wrap:anywhere}
+}
+@media(max-width:365px){
+ #hub .portrait .cat-stats a:lang(en) span{display:none}
+ #hub :is(#breedFilter,#breedSearch){padding-left:8px}
+ body .sanctuary .controls button#sound{font-size:13px}
+}
+@media(min-width:901px) and (max-width:1080px){
+ body :is(.primary-nav,#worldNav)>:is(a,button){padding-inline:7px;font-size:14px}
+}
+body .top .brand .paw-logo{display:grid;place-items:center;width:32px;height:32px;overflow:hidden;color:var(--accent);transform:rotate(-10deg);background:none}
+body .top .brand .paw-logo svg{width:32px;max-width:100%;fill:currentColor;height:26px;object-fit:contain;position:static}
+body .top .brand .paw-logo svg path{fill:currentColor}
+body .top .brand{gap:7px}
+body .sanctuary .stage-heading{min-width:0}
+body.guide #petHero:not([hidden])::after{display:none}
+body.guide #petHero:not([hidden]){padding-block:16px}
+body.guide #petHero [data-i=headline]{font-size:clamp(21px,5vw,39px);overflow-wrap:anywhere}
+body.guide #petHero .eyebrow{display:none}
+body.guide #petHero .photo-room-entry{margin-bottom:0;font-size:14px}
+body .fc-sections a img{border-radius:15px 0 0 15px}
+#hub .portrait[data-breed=siamese] .atlas-frame img{object-position:center 62%}
+#hub .portrait[data-breed=domestic] .atlas-frame img{object-position:44% 50%}
+#stage .pat-hint{font-size:12px}
+#stage .pat-hint:before{content:"";width:7px;height:7px;border-radius:50%;background:#256247}
+#hub .portrait .cat-notes summary{overflow-wrap:normal}
+#stage .pat-hint img{display:none!important}
+#stage .credit-pill{max-width:calc(100% - 18px)}
+body #hub .hub-row #breedFilter{padding-right:16px;min-width:0}
+body #hub #breedSearch::-webkit-search-cancel-button{cursor:pointer}
+@media(max-width:660px){
+ body.guide #hub .chapter h1{font-size:clamp(22px,5.6vw,27px)}
+ body #hub .hub-alert{font-size:14px}
+ body #hub .hub-field:has(input[type=file]){grid-column:1/-1}
+ #hub .atlas-intro{margin-top:0}
+ #hub #breedGrid .cat-notes summary{letter-spacing:-.01em}
+ #hub #breedGrid .portrait .portrait-name span{font:400 12px/1.4 system-ui,sans-serif;margin-top:4px}
+ #hub #breedGrid .portrait .cat-stats a span{font-family:Arial,sans-serif}
+ #hub #breedGrid .cat-notes summary{font-size:12px}
+ #hub .hub-alert{padding:14px}
+ body .top{padding-bottom:0}
+ body.guide #petHero:not([hidden]){margin:8px 0 12px}
+ body.guide #petHero:not([hidden])::before{width:62px;height:62px;margin-bottom:8px}
+ body.guide #petHero p{font-size:13px;line-height:1.5;margin-block:6px 10px}
+ body.guide #petHero .photo-room-entry{margin:4px 0}
+ #night{touch-action:manipulation}
+}
+@media(max-width:365px){
+ #hub #breedGrid .cat-notes summary{font-size:12px}
+ #hub #breedGrid .cat-notes summary :lang(en){font-size:11px}
+ body #hub .hub-row:has(#breedSearch){grid-template-columns:minmax(0,1fr) minmax(115px,37%)}
+ body .top :is(.primary-nav,#worldNav)>:is(button,a){min-width:0}
+}
+@media(min-width:901px){
+ body.lounge .sanctuary{padding-top:clamp(24px,4vh,50px)}
+ .sanctuary .room-end{align-self:start}
+ body .sanctuary #stage.stage:has(#frame){align-self:center}
+}
+
+body .dock .tabs button[aria-pressed=true]{border-color:var(--accent)}

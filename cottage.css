@@ -36,7 +36,7 @@ body #stage .frame{border-radius:34px;box-shadow:0 14px 36px #74410e1a;overflow:
 #stage .frame canvas:focus-visible{outline-offset:-6px}
 #stage .credit-pill{position:absolute;bottom:14px;left:14px;top:auto;right:auto;transform:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;color:white;background:#241b16cf;font-size:12px;max-width:calc(100% - 28px);padding:5px 11px;border-radius:15px;line-height:1.5}
 #stage .credit-pill a{color:white}
-#stage.unavailable .frame{background:var(--soft) url(art/empty.webp) center/cover}
+#stage.unavailable .frame{background:var(--soft)}
 .try-again{display:none}
 .unavailable .try-again{display:block;position:absolute;z-index:6;bottom:20%;background:var(--surface)}
 .unavailable :is(.pat-hint,.credit-pill){display:none!important}
@@ -292,9 +292,7 @@ body .swatch .swatch-name{overflow-wrap:anywhere}
 #hub [role=status]{overflow-wrap:anywhere}
 body [aria-current=page]{text-decoration:none}
 body.guide #petHero:not([hidden]){background:var(--soft);border-radius:20px;margin:16px 0 20px;padding:26px;min-width:0}
-body.guide #petHero:not([hidden])::before{content:"";display:block;width:100px;height:100px;border-radius:50%;margin:0 auto 10px;background:url(art/pet.webp) center/cover}
-body.guide #petHero:not([hidden])::after{display:block;content:"AI art";color:var(--muted);font-size:12px}
-html:lang(zh) body.guide #petHero::after{content:"AI 插画"}
+body.guide #petHero:not([hidden])::before{content:"";display:block;width:100px;height:100px;border-radius:50%;margin:0 auto 10px;background:url(assets/cats/milo-tabby.webp) center/cover}
 body.guide #petHero h1{font-size:clamp(26px,4vw,42px)}
 @media(max-width:740px){
  body.guide #hub .chapter{grid-template-columns:34% minmax(0,1fr);gap:14px}

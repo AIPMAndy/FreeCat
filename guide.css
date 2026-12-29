@@ -1,0 +1,77 @@
+.fc-directory,.fc-guide,.fc-path{
+  --paper:var(--surface,#fffdf8);
+  --body:var(--ink,#34271f);
+  --note:var(--muted,#695546);
+  --edge:var(--line,#eadfce);
+  --link:var(--accent,#983e21);
+  color:var(--body);
+  min-width:0;
+  text-align:left;
+  letter-spacing:normal;
+  font:16px/1.7 system-ui,"PingFang SC",sans-serif;
+  overflow-wrap:anywhere
+}
+.fc-directory[hidden],#petHero[hidden],#petPage[hidden],.pet-discovery[hidden]{display:none!important}
+.fc-directory,.fc-path,.fc-guide{grid-column:1/-1}
+.fc-welcome{
+  display:grid;grid-template-columns:minmax(0,1fr) 34%;align-items:center;
+  margin:26px 0;overflow:hidden;border-radius:26px;background:var(--soft,#f8ebdb)
+}
+.fc-welcome>div{padding:clamp(21px,4vw,56px)}
+.fc-welcome h1{word-break:keep-all;text-wrap:balance;font:700 clamp(32px,4vw,54px)/1.24 Georgia,"Songti SC",serif;margin:12px 0;letter-spacing:-.035em;color:inherit}
+.fc-welcome small{font-weight:650;letter-spacing:.08em;color:var(--link)}
+.fc-welcome p{margin:0;max-width:31em;color:var(--note)}
+.fc-welcome figure{align-self:stretch;position:relative;min-height:246px;margin:0}
+.fc-welcome figure img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
+.fc-welcome figcaption{position:absolute;bottom:10px;right:10px;color:white;font-size:12px;border-radius:16px;padding:4px 10px;background:#261b16d6}
+.fc-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.fc-cta a,.fc-guide a,.fc-path a{color:var(--link);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:36px}
+.fc-cta a:first-child{padding:10px 20px;border-radius:28px;background:var(--link);color:var(--bg,#fff);font-weight:650;text-decoration:none;min-height:46px}
+.fc-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fc-sections a{display:flex;gap:15px;align-items:center;padding:12px;background:var(--paper);color:inherit;border-radius:18px;border:1px solid var(--edge);text-decoration:none}
+.fc-sections a:hover{border-color:var(--link)}
+.fc-sections img{width:31%;max-width:100px;height:auto;border-radius:12px;flex:none}
+.fc-sections strong{font-size:18px;line-height:1.35}
+.fc-sections div>span{display:block;font-size:14px;line-height:1.5;margin-top:5px;color:var(--note)}
+.fc-guide{width:100%;margin:32px auto 10px;border-top:1px solid var(--edge);padding:28px 0 0}
+.fc-guide h2{margin:0 0 14px;font-size:24px;letter-spacing:0}
+.fc-guide h3{margin:0;font-size:17px;line-height:1.55;letter-spacing:0}
+.fc-guide p{margin:4px 0 16px;line-height:1.65;font-size:15px;color:var(--note)}
+.fc-sources,.fc-path{padding:10px 0 0;font-size:14px;line-height:1.7;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.fc-path{margin-top:20px;border-top:1px solid var(--edge)}
+.shell:has(#directory:not([hidden])) .fc-path{display:none}
+.fc-guide a:focus-visible,.fc-directory a:focus-visible,.fc-path a:focus-visible{outline:3px solid #3087b8;outline-offset:3px}
+body .hero [data-i=headline]{font:600 clamp(33px,5vw,62px)/1.22 Georgia,"Songti SC",serif;letter-spacing:-.04em}
+@media(min-width:900px){
+ .fc-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px}
+ .fc-guide h2,.fc-sources{grid-column:1/-1}
+}
+@media(max-width:920px){.fc-sections{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .fc-welcome{grid-template-columns:1fr;position:relative;border-radius:20px;margin:16px 0}
+ .fc-welcome figure{order:-1;min-height:0;aspect-ratio:2.25;width:100%}
+ .fc-welcome figure img{object-position:50% 48%}
+ .fc-welcome>div{padding:16px}
+ .fc-welcome h1{font-size:clamp(24px,6.6vw,32px);margin:6px 0 10px}
+ .fc-welcome p{font-size:15px}
+ .fc-cta{gap:4px 12px;margin-top:12px}
+ .fc-cta a{min-height:44px;font-size:14px}
+ .fc-cta a:first-child{padding:10px 14px}
+ .fc-sections{grid-template-columns:1fr;gap:10px}
+ .fc-sections a{padding:10px}
+ .fc-sections img{width:74px}
+ .fc-guide a,.fc-path a{min-height:44px}
+ .fc-path,.fc-sources{gap:4px 8px}
+}
+@media(scripting:none){
+ .shell .top :is(.actions,.top-actions),#worldNav:empty,.pet-discovery{display:none}
+ .shell .top{display:flex}
+}
+
+body:is(.night,.dark) :is(.fc-directory,.fc-guide,.fc-path){
+ --body:#fff5e7;--paper:#332b26;--edge:#624c41;--note:#f0d9c5;--link:#ffbb93;--soft:#3d3029;--bg:#211b18
+}
+body:has(#directory:not([hidden])) .fc-path{display:none}
+#directory .fc-welcome{background:var(--soft,#f8ebdc)}
+#directory .fc-sections strong{display:block}
+nav.fc-path[hidden]{display:none}

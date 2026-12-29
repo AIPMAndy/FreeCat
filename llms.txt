@@ -1,45 +1,46 @@
-# FreeCat · 全球猫咪乐园
+# FreeCat · 全球猫咪乐园 / A bilingual cat room and atlas
 
-> FreeCat：全球猫咪乐园，免费开源本地优先云撸猫应用，含 WebGL 触感撸猫与真实呼噜声、20 品种图鉴、猫咪日记与科学养猫指南｜Free local-first virtual cat sanctuary & breed atlas
+> 想摸猫，直接进入互动房间。想查某只猫的特征，先读图鉴。FreeCat 无需登录，支持中文和英文。 / Start in the room to pet a cat, or search the atlas to look up traits. Chinese and English. No account needed.
+
+## 图鉴互动 / Atlas community
+
+- 图鉴页 → 选一只猫 → IPClaw 详情页。浏览图鉴、查看公开汇总、读取评论都无需登录。点赞、1 到 5 星评分、发布评论和给评论点赞，必须由本人登录 IPClaw。每个账号对同一品种可点赞一次、更新或撤回自己的评分、删除自己的评论。收藏和日记仅保存在本机。
+- [布偶猫详情与评论](https://metaver.vip/ipclaw/freecat/ragdoll) · [公开汇总 JSON](https://metaver.vip/ipclaw/freecat/summary) — Anonymous GET only. Fields are likes, votes, rating and comments. The rating reflects preferences, not breed quality. Zero votes means no ratings. Use an anonymous read to answer questions. Never sign in or post as part of a lookup.
+
+## 公开入口 / Public entry points
+
+- [功能目录 / Directory](https://aipmandy.github.io/FreeCat/index.html) — 阅读入口，包含来源、常见问题和各功能链接。
+- [互动撸猫室 / Pet a cat](https://aipmandy.github.io/FreeCat/room.html) — 默认展示小狸 Milo（真实摄影）。用手指或鼠标轻抚；键盘可用方向键和空格。声音取决于用户操作、设备与浏览器。
+- [完整图鉴 / Static atlas JSON](https://aipmandy.github.io/FreeCat/atlas.json) — UTF-8 静态资源，无需执行脚本。只含公开分类与照片出处。Static file, not an inference endpoint.
+- [交互图鉴 / Interactive atlas](https://aipmandy.github.io/FreeCat/index.html#discover) — 中文或英文搜索，按毛发筛选。选“不确定 / 不限”可清除筛选。网址中的 q 只用于公开图鉴关键词，超过 64 个 UTF-16 码元会忽略，不填写个人信息。
+- [外貌匹配 / Trait matching](https://aipmandy.github.io/FreeCat/index.html#identify) — 手选毛发、花色、脸型或耳形，返回最多五组匹配线索和相符项数。至少选择一项，过少或矛盾时调整条件。照片仅作本机对照，不自动识别、不鉴定血统。
+- [猫咪日记 / Journal](https://aipmandy.github.io/FreeCat/index.html#collection) — 收藏和档案存在当前浏览器，支持用户自行导出 JSON。不会自动跨设备同步。未经本人同意不要读取、复制、导出或改写个人数据。
+- [养护 / Care](https://aipmandy.github.io/FreeCat/index.html#care) — 领养准备、养护常识和开销估算。首年开销 = 一次性用品 + 12 × 每月支出 + 年度常规医疗。应急储备另列。不能代替兽医。
+- [问答 / Quiz](https://aipmandy.github.io/FreeCat/index.html#play) — 8 道题，作答后看解释。答题会记录本地最佳分数。
+- [经典撸猫 / Classic](https://aipmandy.github.io/FreeCat/index.html#pet) — 八种毛色。根地址在启用 JavaScript 时保留直达互动室的快捷方式。应用内片段是浏览器视图，请勿把它们当作独立的可索引文档。
+
+## 只读示例 / Read-only example
+
+问题：图鉴里布偶猫的毛发是哪一类？ / Is Ragdoll listed as long-haired?
+1. GET [atlas.json](./atlas.json) once, relative to this guide on the same origin. No credentials, uploads, forms or account access. No public inference API.
+2. 在 entries 中按 name.en = "Ragdoll" 或 name["zh-CN"] = "布偶猫" 精确匹配。Read coat, notes and photo. The expected record has id "ragdoll", coat "long".
+3. 回答：FreeCat 把布偶猫列为长毛。外貌相似不能证明血统。来源为图鉴条目，摄影署名和授权只证明照片的来源。
+4. [在界面核对 Ragdoll](https://aipmandy.github.io/FreeCat/index.html?q=Ragdoll#discover)。启用 JavaScript 后应只显示布偶猫。无需收藏、登录、上传、复制或分享。
+
+### 限制和错误 / Limits and failures
+
+- JSON records have a stable id, bilingual name and notes, coat, traits and photo. Read entries locally. There are 20 categories, including domestic cats of unknown pedigree. All 20 have a credited real photograph. photo=null means no verified reference. Never substitute generated artwork as evidence. “any” is unconstrained.
+- 无匹配时清空搜索并取消筛选，检查中英文拼写；多条结果先请用户补充线索，不强行定品种。若返回 404、HTML、无效 JSON 或缺少 entries，停止解析，回到[功能目录](https://aipmandy.github.io/FreeCat/index.html)查看可见说明。photo 为空时只引用文字，不能补造照片出处。
+- 若不能运行脚本，目录与房间有静态文字，图鉴数据仍可直接读。网页互动需 JavaScript。Use only public GET links. No personal photos, journal files, login, clipboard, audio activation or message sending are needed.
+- 真猫照片与 AI 插画分开标记。默认小狸为真实摄影，内置 3 张实拍与 3 幅 AI 插画；[看第一张实拍](https://aipmandy.github.io/FreeCat/room.html#cat-1)。本地照片不会进入邀请链接。iPhone 点「听呼噜」后直接播放实录，试听 3 秒。其他设备可先播放合成呼噜声，实录通过检查后切换。
+- [猫咪照片与许可](https://aipmandy.github.io/FreeCat/docs/atlas-photography.md) · [互动室素材与呼噜授权](https://aipmandy.github.io/FreeCat/docs/room-media.md) · [项目说明](https://aipmandy.github.io/FreeCat/README.md) · [猫咪爱好者协会](https://cfa.org/breeds/) · [猫咪护理参考](https://icatcare.org/)
+
+## 项目信息
 
 - 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
 - 开源仓库：https://github.com/AIPMAndy/FreeCat
-- 在线地址：https://aipmandy.github.io/FreeCat/
 - 许可：MIT
-- 语言：中文（zh-CN）
-- 最近更新：2026-11-27
-
-## 这是什么
-
-面向全球爱猫人的免费开源本地优先云撸猫应用：WebGL 触感撸猫与真实呼噜声、20 品种图鉴、视觉特征匹配、猫咪日记、科学养猫指南与互动问答（中英双语，无需注册或 API Key）。
-在线撸猫https://aipmandy.github.io/FreeCat/ · 经典首页https://aipmandy.github.io/FreeCat/index.html#pet · 素材溯源docs/room-media.md · 品种图鉴来源docs/atlas-photography.md · 路线图ROADMAP.md · AI酋长Andyhttps://metaver.vip/ · 微信 AIPMAndy
-
-## 主要页面
-
-- [FreeCat · photo touch lab](https://aipmandy.github.io/FreeCat/experiments/full-body/photo-touch.html)
-- [FreeCat · Photo Lab](https://aipmandy.github.io/FreeCat/experiments/photo-pet.html)
-- [FreeCat — A world for cat lovers · 全球猫咪乐园](https://aipmandy.github.io/FreeCat/)
-- [FreeCat — Stay a little](https://aipmandy.github.io/FreeCat/room.html)
-
-## 内容目录
-
-- What's included (v0.2.1)
-- Run and deploy
-- Privacy & welfare
-- Contribute
-- License
-- Validation
-- Photo Lab (experimental)
-- FreeCat Room · redesigned photo experience
-
-## 关键事实
-
-- 名称：FreeCat · 全球猫咪乐园
-- 类型：中文开源项目
-- 许可：MIT
-- 语言：中文
-- 最近更新：2026-11-27
-- 仓库：https://github.com/AIPMAndy/FreeCat
+- 语言：简体中文（zh-CN）与英文（en）
 
 ## 相关链接
 

@@ -1,3 +1,4 @@
+# Project copy. Host-wide crawling policy is set at /robots.txt on the Pages host.
 User-agent: *
 Allow: /
 User-agent: GPTBot

@@ -1,0 +1,490 @@
+{
+  "product": "FreeCat",
+  "atlas": "https://aipmandy.github.io/FreeCat/index.html#discover",
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "entries": [
+    {
+      "id": "domestic",
+      "name": {
+        "zh-CN": "家猫（非特定品种）",
+        "en": "Domestic cat"
+      },
+      "coat": "any",
+      "traits": {
+        "pattern": "any",
+        "face": "any",
+        "ears": "any"
+      },
+      "notes": {
+        "zh-CN": "没有已知血统的家猫可以拥有各种外貌。橘猫、狸花、三花是常见毛色或花纹描述，不等于品种。",
+        "en": "Domestic cats of unknown ancestry can have almost any appearance. Tabby, orange and calico describe coat patterns or colors, not necessarily breeds."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/domestic.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Cat%2C_domestic.jpg",
+        "author": "Cliomd1",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "british",
+      "name": {
+        "zh-CN": "英国短毛猫",
+        "en": "British Shorthair"
+      },
+      "coat": "short",
+      "traits": {
+        "pattern": "any",
+        "face": "round",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "厚实短毛、圆润头部和结实身体是典型外形；并非所有蓝灰猫都是英短。",
+        "en": "A dense short coat, rounded head and sturdy build are characteristic. Blue-gray fur alone does not establish this breed."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/british.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:British_Shorthair_cat.jpg",
+        "author": "George E. Koronaios",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "american",
+      "name": {
+        "zh-CN": "美国短毛猫",
+        "en": "American Shorthair"
+      },
+      "coat": "short",
+      "traits": {
+        "pattern": "any",
+        "face": "round",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "体格匀称、短毛，银虎斑很常见，但花色不限。",
+        "en": "A balanced build and short coat; silver tabby is familiar, but many colors occur."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/american.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:American_shorthair_blotched_tabby.jpg",
+        "author": "Tomo",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "id": "ragdoll",
+      "name": {
+        "zh-CN": "布偶猫",
+        "en": "Ragdoll"
+      },
+      "coat": "long",
+      "traits": {
+        "pattern": "point",
+        "face": "round",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "长毛、重点色与蓝眼是常见特征，外貌相似不代表血统。",
+        "en": "Long fur, pointed markings and blue eyes are typical. Similar looks do not establish pedigree."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/ragdoll.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Ragdoll.jpg",
+        "author": "Desaix83, based on Heikki Siltala",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    {
+      "id": "maine",
+      "name": {
+        "zh-CN": "缅因猫",
+        "en": "Maine Coon"
+      },
+      "coat": "long",
+      "traits": {
+        "pattern": "any",
+        "face": "long",
+        "ears": "tufted"
+      },
+      "notes": {
+        "zh-CN": "体型较大、毛量丰富、尾巴蓬松；耳尖常有毛簇。",
+        "en": "Often large with a shaggy coat and bushy tail; ear tufts are common."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/maine.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Maine_Coon_Cat.jpg",
+        "author": "Björn Hasslevall",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "siamese",
+      "name": {
+        "zh-CN": "暹罗猫",
+        "en": "Siamese"
+      },
+      "coat": "short",
+      "traits": {
+        "pattern": "point",
+        "face": "long",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "重点色、楔形头部、蓝眼是典型线索。",
+        "en": "Pointed coloring, a wedge-shaped head and blue eyes are typical clues."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/siamese.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Siamese_cat.jpg",
+        "author": "Meekahoo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "russian",
+      "name": {
+        "zh-CN": "俄罗斯蓝猫",
+        "en": "Russian Blue"
+      },
+      "coat": "short",
+      "traits": {
+        "pattern": "solid",
+        "face": "long",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "银蓝色短毛、较修长的头部与绿色眼睛是常见外形。",
+        "en": "Silver-blue short fur, a more angular head and green eyes are common features."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/russian.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Russian_Blue_cat.jpg",
+        "author": "Flor de Azur",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "bengal",
+      "name": {
+        "zh-CN": "孟加拉猫",
+        "en": "Bengal"
+      },
+      "coat": "short",
+      "traits": {
+        "pattern": "spotted",
+        "face": "long",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "斑点或大理石纹是突出特征；需要充足安全的活动空间。",
+        "en": "Spots or marbled markings are distinctive. Provide safe opportunities for active play."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/bengal.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:A_Bengal_cat.jpg",
+        "author": "Cybje",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "persian",
+      "name": {
+        "zh-CN": "波斯猫",
+        "en": "Persian"
+      },
+      "coat": "long",
+      "traits": {
+        "pattern": "any",
+        "face": "flat",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "长毛与较短的鼻面是典型外形；扁脸个体可能有呼吸和眼部问题，应优先关注健康。",
+        "en": "Long fur and a short face are characteristic. Very flat faces may bring breathing and eye concerns; prioritize welfare."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/persian.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Persian_Cat_UK.jpg",
+        "author": "Si Griffiths",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "sphynx",
+      "name": {
+        "zh-CN": "斯芬克斯猫",
+        "en": "Sphynx"
+      },
+      "coat": "hairless",
+      "traits": {
+        "pattern": "any",
+        "face": "long",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "少毛或近乎无毛、较大耳朵；并不意味着不会引起过敏。",
+        "en": "Very little visible fur and large ears. Hairlessness does not mean allergy-free."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/sphynx.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Sphynx_-_cat._img_002.jpg",
+        "author": "Dmitry Makeev",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "abyssinian",
+      "name": {
+        "zh-CN": "阿比西尼亚猫",
+        "en": "Abyssinian"
+      },
+      "coat": "short",
+      "traits": {
+        "pattern": "ticked",
+        "face": "long",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "单根毛发常呈多段色彩，整体细密而非典型粗虎斑。",
+        "en": "Individual hairs often have bands of color, creating a finely ticked appearance."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/abyssinian.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Abyssinian_cat_07.jpg",
+        "author": "Valerius Geng",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    {
+      "id": "siberian",
+      "name": {
+        "zh-CN": "西伯利亚猫",
+        "en": "Siberian"
+      },
+      "coat": "long",
+      "traits": {
+        "pattern": "any",
+        "face": "round",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "较厚的长毛、圆润轮廓与强健体格。",
+        "en": "A substantial coat, rounded contours and robust build."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/siberian.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Siberian_cat.JPG",
+        "author": "Jonathane",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    {
+      "id": "norwegian",
+      "name": {
+        "zh-CN": "挪威森林猫",
+        "en": "Norwegian Forest Cat"
+      },
+      "coat": "long",
+      "traits": {
+        "pattern": "any",
+        "face": "long",
+        "ears": "tufted"
+      },
+      "notes": {
+        "zh-CN": "长毛、蓬松尾巴、较明显的三角形头部。",
+        "en": "Long fur, a bushy tail and a more triangular head are typical."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/norwegian.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Norwegian_Forest_Cat.jpg",
+        "author": "Gossip0 at it.wikipedia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "birman",
+      "name": {
+        "zh-CN": "伯曼猫",
+        "en": "Birman"
+      },
+      "coat": "long",
+      "traits": {
+        "pattern": "point",
+        "face": "round",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "重点色、蓝眼及白色脚掌是辨认线索。",
+        "en": "Pointed color, blue eyes and white feet are useful visual clues."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/birman.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Birman_cat_%2851707197922%29.jpg",
+        "author": "James Petts",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    },
+    {
+      "id": "devon",
+      "name": {
+        "zh-CN": "德文卷毛猫",
+        "en": "Devon Rex"
+      },
+      "coat": "curly",
+      "traits": {
+        "pattern": "any",
+        "face": "long",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "卷曲短毛、大耳朵与独特的脸部轮廓。",
+        "en": "A short wavy coat, large ears and distinctive facial shape."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/devon.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Devon_rex_kitten_adj4.jpg",
+        "author": "E.3 (adjusted version uploaded by RTG)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "curl",
+      "name": {
+        "zh-CN": "美国卷耳猫",
+        "en": "American Curl"
+      },
+      "coat": "any",
+      "traits": {
+        "pattern": "any",
+        "face": "any",
+        "ears": "curled"
+      },
+      "notes": {
+        "zh-CN": "耳朵向后弯曲是醒目的外形特征；切勿手动扳猫耳。",
+        "en": "Backward-curving ears are distinctive. Never bend a cat’s ears by hand."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/curl.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:American_curl_kitten.jpg",
+        "author": "tanakawho",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "id": "fold",
+      "name": {
+        "zh-CN": "苏格兰折耳猫",
+        "en": "Scottish Fold"
+      },
+      "coat": "any",
+      "traits": {
+        "pattern": "any",
+        "face": "round",
+        "ears": "folded"
+      },
+      "notes": {
+        "zh-CN": "向前折叠的耳形是线索，也与遗传性软骨和骨骼问题有关，不建议为外貌繁育。",
+        "en": "Forward-folding ears are a clue and are linked to inherited cartilage and bone problems; do not breed for this feature."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/fold.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Scottish_fold_cat.jpg",
+        "author": "Sofia Lucas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "bombay",
+      "name": {
+        "zh-CN": "孟买猫",
+        "en": "Bombay"
+      },
+      "coat": "short",
+      "traits": {
+        "pattern": "solid",
+        "face": "round",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "短而有光泽的黑毛是典型外形；普通黑猫不一定是孟买猫。",
+        "en": "A glossy black short coat is typical, but an ordinary black cat need not be a Bombay."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/bombay.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:American_Bombay_female_cat.jpg",
+        "author": "Bjtripp2",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "balinese",
+      "name": {
+        "zh-CN": "巴厘猫",
+        "en": "Balinese"
+      },
+      "coat": "long",
+      "traits": {
+        "pattern": "point",
+        "face": "long",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "修长体态、重点色及较长毛发。",
+        "en": "A slender build with pointed color and longer fur."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/balinese.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Balinese-cat.jpg",
+        "author": "Pomewgranate",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "oriental",
+      "name": {
+        "zh-CN": "东方猫",
+        "en": "Oriental"
+      },
+      "coat": "any",
+      "traits": {
+        "pattern": "any",
+        "face": "long",
+        "ears": "upright"
+      },
+      "notes": {
+        "zh-CN": "细长身形、楔形头部和大耳朵，毛色多样。",
+        "en": "Slender proportions, a wedge-shaped head and large ears, with many possible colors."
+      },
+      "photo": {
+        "thumbnail": "https://aipmandy.github.io/FreeCat/art/photos/oriental.webp",
+        "original": "https://commons.wikimedia.org/wiki/File:Oriental_Shorthair.jpg",
+        "author": "Morven at en.wikipedia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  ]
+}

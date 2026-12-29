@@ -1,15 +1,21 @@
 # FreeCat · 全球猫咪乐园
 
-**面向全球爱猫人的免费开源本地优先云撸猫应用**：WebGL 触感撸猫与真实呼噜声、20 品种图鉴、视觉特征匹配、猫咪日记、科学养猫指南与互动问答（中英双语，无需注册或 API Key）。
+**面向全球爱猫人的免费开源本地优先云撸猫应用**：WebGL 触感撸猫与真实呼噜声、20 个猫咪分类（19 个品种与家猫）、视觉特征匹配、猫咪日记、科学养猫指南与互动问答（中英双语，浏览免登录，互动需登录 IPClaw）。
 
 [在线撸猫](https://aipmandy.github.io/FreeCat/) · [经典首页](https://aipmandy.github.io/FreeCat/index.html#pet) · [素材溯源](docs/room-media.md) · [品种图鉴来源](docs/atlas-photography.md) · [路线图](ROADMAP.md) · [AI酋长Andy](https://metaver.vip/) · 微信 `AIPMAndy`
 
 **A world for cat lovers.** A free, local-first web app for people who live with cats, are considering adoption, or simply love cats from afar. Start with a virtual cat you can pet; explore, identify visual traits, collect, learn responsible care, and play.
 
+## 先选入口 / Where to start
+
+[全部功能 · Directory](https://aipmandy.github.io/FreeCat/index.html) · [互动撸猫 · Pet](https://aipmandy.github.io/FreeCat/room.html) · [猫咪图鉴 · Atlas](https://aipmandy.github.io/FreeCat/index.html#discover) · [观察匹配 · Traits](https://aipmandy.github.io/FreeCat/index.html#identify) · [猫咪日记 · Journal](https://aipmandy.github.io/FreeCat/index.html#collection) · [养护 · Care](https://aipmandy.github.io/FreeCat/index.html#care) · [问答 · Quiz](https://aipmandy.github.io/FreeCat/index.html#play)
+
+The root opens the room in a browser. Use the explicit index.html for the bilingual directory. With no JavaScript, read the questions on either page or fetch [the static atlas](atlas.json). [Agent guide](llms.txt) includes an exact-match example, limits and recovery paths. There is no hosted classification API.
+
 <!-- andy-geo:start -->
 ## 一句话简介
 
-**FreeCat：全球猫咪乐园，免费开源本地优先云撸猫应用，含 WebGL 触感撸猫与真实呼噜声、20 品种图鉴、猫咪日记与科学养猫指南｜Free local-first virtual cat sanctuary & breed atlas**
+**FreeCat：全球猫咪乐园，免费开源本地优先云撸猫应用，含 WebGL 触感撸猫与真实呼噜声、20 个猫咪分类（19 个品种与家猫）、猫咪日记与科学养猫指南｜Free local-first virtual cat sanctuary & breed atlas**
 
 - 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/FreeCat/) · [GitHub 仓库](https://github.com/AIPMAndy/FreeCat)
@@ -19,13 +25,13 @@
 
 ## 常见问题
 
-**这是什么？**FreeCat：全球猫咪乐园，免费开源本地优先云撸猫应用，含 WebGL 触感撸猫与真实呼噜声、20 品种图鉴、猫咪日记与科学养猫指南｜Free local-first virtual cat sanctuary & breed atlas
+**这是什么？**FreeCat：全球猫咪乐园，免费开源本地优先云撸猫应用，含 WebGL 触感撸猫与真实呼噜声、20 个猫咪分类（19 个品种与家猫）、猫咪日记与科学养猫指南｜Free local-first virtual cat sanctuary & breed atlas
 
-**包含什么？**主要模块：What's included (v0.2.1)、Run and deploy、Privacy & welfare、Contribute、License、Validation。
+**图鉴里的照片是 AI 生成的吗？** 全部 20 个分类均有实拍参考。作者与授权见各条目。互动室先展示真实摄影，插画单独标注。
 
 **要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
 
-**怎么开始？**直接打开 https://aipmandy.github.io/FreeCat/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
+**如何查布偶猫？** [打开图鉴示例](https://aipmandy.github.io/FreeCat/index.html?q=Ragdoll#discover)，或直接在 [atlas.json](atlas.json) 中搜索 Ragdoll。分类标记为长毛，仅凭外貌无法确认血统。
 
 <!-- andy-geo:end -->
 
@@ -41,7 +47,7 @@
 
 ## Run and deploy
 
-Open `index.html` directly, or use a local server:
+Use a local HTTP server so that images and the interactive canvas have the same origin:
 
 ```sh
 python3 -m http.server 8000
@@ -61,7 +67,7 @@ Open http://localhost:8000. Storage and audio behavior can vary by browser, espe
 
 ## Privacy & welfare
 
-No backend or tracking code is required. The pet room, trait matching, journal and care remain local-first. Opening the atlas loads public reference photographs from Wikimedia image servers on demand, with lazy loading and no referrer. Wikimedia receives normal image-request network metadata; local photos and journal entries are not transmitted. External reference/brand links are voluntary navigation. A host may keep its own access logs. Photos are read on-device; journal photos are compressed to JPEG before storage. Local storage is best-effort and may be cleared by the browser; exported JSON contains personal cat records and should be kept safely. The budget planner is an estimate, not a market price database. Never use appearance matching to assert pedigree. Do not use this app for urgent or individualized animal medical decisions.
+The atlas uses 20 local WebP reference images. Clicking credits opens Wikimedia Commons or the license provider. The trait matcher uses selections and a local photo preview, without sending the image for classification. Favorites, care settings and journal entries stay in this browser. Export the journal yourself before switching devices. Sharing an invitation links to a built-in cat, never the selected local photo. Site hosts may log requests. External links open other services. Care guidance is educational; ask a veterinarian about a specific case.
 
 ## Contribute
 
@@ -82,6 +88,12 @@ Run `python -m pip install playwright`, then `python -m playwright install chrom
 [Open the photo renderer](experiments/photo-pet.html) from the same static web server. The original AI-generated ginger tabby (`experiments/ginger.webp`, 326,594 bytes) is bundled locally and is loaded automatically by the existing renderer; no photo upload or external API is required. The classic homepage remains the default. This experiment implements breathing and directional image displacement, not individual fur physics. Run `python tests/photo_lab.py` with Playwright/Chromium to exercise the renderer using the bundled sample. See [asset provenance and validation](docs/iterations/2026-11-25-09.md).
 
 ## FreeCat Room · redesigned photo experience
+
+**Current behavior / 当前版本** — The root opens [room.html](room.html) on Milo (小狸), a credited photograph. There are three photographs and three AI cats. Milo is available at [#cat-1](room.html#cat-1), Sunny at [#cat-6](room.html#cat-6). On iPhone, press Hear purr to play three seconds of the recording. Other devices retain the Web Audio crossfade. [Media credits](docs/room-media.md).
+
+### History / 历史版本
+
+The dated rounds below describe earlier builds. Their first-cat, media-hosting and route descriptions are historical.
 
 [Enter the immersive cat room](room.html). The classic homepage now has a prominent link to this separately accessible, bilingual photo experience. It reuses the original ginger WebP and the tested round-10 Canvas interaction engine, with optional synthesized purr, day/night mode, a local-photo option and direct links to all five other modules. No additional runtime dependencies or external API. The classic experience remains the default until real served-origin and mobile-device verification can be completed.
 
@@ -123,7 +135,7 @@ Eleven additional licensed photographic references were visually reviewed and ad
 
 ### Round 20 — real homepage photo, sound and brand
 
-The public root without a fragment now leads to [the immersive room](room.html), with a bundled CC0 photograph of Chelsea as default. Existing index fragment routes including `#pet` and `#discover` remain intact. The two original generated cats remain optional and labeled. First intentional touch or keyboard pet starts sound unless muted; clicking the sound control auditions a purr. Browser autoplay policies prevent audio before user activation. A textured local synthetic buffer is immediately available; optional Sgerbic recording is fetched after user activation and used only on successful decode. Wikimedia receives normal audio-request metadata, not personal photos. If unavailable, labeled synth continues. Refreshed logo, PNG icons and social card are bundled. See [media provenance](docs/room-media.md) and [validation scope](docs/iterations/2026-11-25-20.md). New regression: `python tests/room_real_photo.py`. Earlier pose-specific tests need explicit legacy pose/initial mute fixtures for the intentional default and audio changes.
+The public root without a fragment then led to [the immersive room](room.html), with a bundled CC0 photograph of Chelsea as default. Existing index fragment routes including `#pet` and `#discover` remain intact. The two original generated cats remain optional and labeled. First intentional touch or keyboard pet starts sound unless muted; clicking the sound control auditions a purr. Browser autoplay policies prevent audio before user activation. A textured local synthetic buffer is immediately available; optional Sgerbic recording is fetched after user activation and used only on successful decode. Wikimedia receives normal audio-request metadata, not personal photos. If unavailable, labeled synth continues. Refreshed logo, PNG icons and social card are bundled. See [media provenance](docs/room-media.md) and [validation scope](docs/iterations/2026-11-25-20.md). New regression: `python tests/room_real_photo.py`. Earlier pose-specific tests need explicit legacy pose/initial mute fixtures for the intentional default and audio changes.
 
 ### Local licensed purr (PR #4)
 
@@ -131,7 +143,7 @@ The room uses the bundled Ariadne MP3 after user activation instead of remote Og
 
 ### Round 43 — Full-body real photography sanctuary & WebGL tactile fur engine
 
-PR #6 (`freecat/round-37-photo-candidates`) was merged into `main`, and the official homepage room (`room.html`) now opens directly to **three verified, locally bundled high-resolution real photographs** — Milo (curled tabby on sofa, Sonkiki, 1024×1024, conservative CC BY-SA 4.0 / CC0 compliance), Linen (tabby dozing on cream blanket, Erik-Jan Leusink, 1200×800, CC0), and Siam (overhead curled Siamese on botanical linen, Gzzz, 923×1080, CC BY-SA 4.0) — alongside two explicitly labeled AI-generated studio cats and local photo upload. See [media provenance](docs/room-media.md) for exact checksums, crop details, and licenses.
+PR #6 (`freecat/round-37-photo-candidates`) was merged into `main`, and the official homepage room (`room.html`) then opened directly to **three verified, locally bundled high-resolution real photographs** — Milo (curled tabby on sofa, Sonkiki, 1024×1024, conservative CC BY-SA 4.0 / CC0 compliance), Linen (tabby dozing on cream blanket, Erik-Jan Leusink, 1200×800, CC0), and Siam (overhead curled Siamese on botanical linen, Gzzz, 923×1080, CC BY-SA 4.0) — alongside two explicitly labeled AI-generated studio cats and local photo upload. See [media provenance](docs/room-media.md) for exact checksums, crop details, and licenses.
 
 The tactile engine uses a single-pass **WebGL displacement shader** (with automatic Canvas 2D fallback) featuring multi-node spring-damped continuous fur parting, subtle velvet light modulation, per-pixel anatomical body masking (0 pixel drift on sofa/blanket/linen backgrounds), eye/nose protection, and masked organic breathing + ear micro-twitch that honors `prefers-reduced-motion` and rests completely on uploaded photos. First touch activates the bundled Ariadne MP3 purr with stroke-linked volume warmth. Desktop and mobile layouts are individually tailored around the cat stage with circular thumbnail swatches and an upgraded 1200×630 `assets/social-card.jpg`.
 

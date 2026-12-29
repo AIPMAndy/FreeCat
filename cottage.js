@@ -10,6 +10,7 @@
   ]
   if (!room) $('.top').insertBefore(menu, $('#language').parentElement)
   function localize() {
+    for (const tab of document.querySelectorAll('[data-cn][data-us]'))tab.textContent=zh()?tab.dataset.cn:tab.dataset.us
     const active = room ? 'room' : $('#hub').dataset.scene
     const lang = zh() ? 1 : 2
     menu.setAttribute('aria-label',zh()?'主导航':'Main navigation')
@@ -32,18 +33,19 @@
       classic.hidden=true
       classic.textContent=zh()?'经典撸猫':'Classic'
       const head=$('#hub h1')
-      if(head)document.title=head.textContent+' · FreeCat'
+      if(head&&!$('#hub').hidden)document.title=head.textContent+' · FreeCat'
     }
-    document.querySelectorAll('[data-cn]').forEach(el=>el.textContent=zh()?el.dataset.cn:el.dataset.us)
+
     menu.querySelectorAll('a,button').forEach(tab=>{
-      const selected=tab.dataset.page?tab.dataset.page===active:tab.getAttribute('aria-current')==='page'
+      const selected=room ? tab.getAttribute('aria-current')==='page' : !tab.hidden && tab.dataset.page===active
       if(selected)tab.setAttribute('aria-current','page')
       else tab.removeAttribute('aria-current')
     })
   }
+  const portraits={"discover": "art/photos/persian.webp", "identify": "art/photos/abyssinian.webp", "collection": "assets/cats/linen-tabby.webp", "care": "art/photos/ragdoll.webp", "play": "art/photos/domestic.webp", "pet": "assets/cats/milo-tabby.webp", "share": "assets/cats/linen-tabby.webp", "empty": "art/photos/abyssinian.webp"}
   function picture(file){
     const img = new Image()
-    img.src='art/'+file+'.webp'
+    img.src=portraits[file]||'art/'+file+'.webp'
     img.alt=''
     img.addEventListener('error',()=>img.hidden=true)
     return img
@@ -53,9 +55,9 @@
       if(el.nodeType!==1||!el.matches('dialog.kit-dialog')||!el.querySelector('textarea.kit-preview')||!el.querySelector('input.kit-url'))continue
       const cover=picture('share')
       cover.className='invitation'
-      cover.alt=zh()?'AI 插画 · 小麦的礼盒':'AI art · Sunny’s gift'
+      cover.alt=zh()?'毯子上休息的猫':'Cat resting on a blanket'
       const caption=document.createElement('figcaption')
-      caption.textContent=zh()?'AI 插画 · 邀请卡封面':'AI art · Invitation cover'
+      caption.textContent='Erik-Jan Leusink · CC0'
       const wrap=document.createElement('figure')
       wrap.append(cover,caption)
       el.querySelector('textarea').before(wrap)
@@ -68,7 +70,7 @@
     const frame=$('#frame')
     const hint=document.createElement('div')
     hint.className='pat-hint'
-    hint.innerHTML='<img alt="" src="art/feather.webp"><span data-cn="滑动摸摸我" data-us="Stroke to pet"></span>'
+    hint.innerHTML='<img alt="" src="art/feather.webp"><span data-cn="滑动摸我" data-us="Stroke to pet"></span>'
     frame.append(hint)
     const response=document.createElement('div')
     response.className='reaction'
@@ -112,7 +114,9 @@
       a.append(title)
       garden.append(a)
     }
-    garden.insertAdjacentHTML('beforeend','<small data-cn="场景图为 AI 插画" data-us="AI-illustrated scenes"></small>')
+    const credits=document.createElement('small')
+    credits.innerHTML='<a href="docs/atlas-photography.md" data-cn="摄影署名与授权" data-us="Photography credits"></a>'
+    garden.append(credits)
     $('.creator-bar')?.before(garden)
     const cursor=picture('feather')
     cursor.className='feather-tip'
@@ -133,9 +137,9 @@
     const classicRoom=hero?.querySelector('a[href*="room.html"]')
     if(classicRoom)classicRoom.href='room.html'
     function syncClassic(){
-      if(!hub.hidden)return
+      if(!hub.hidden || hero.hidden)return
       document.title=zh()?'经典撸猫 · FreeCat':'Classic cat · FreeCat'
-      $('.top nav a[href*="room.html"]')?.setAttribute('aria-current','page')
+      menu.querySelector('a[href*="room.html"]')?.removeAttribute('aria-current')
     }
     new MutationObserver(syncClassic).observe(hub,{attributes:true,attributeFilter:['hidden']})
     syncClassic()
@@ -154,7 +158,7 @@
       for(const el of hub.querySelectorAll('.hub-empty:not([data-painted])')){
         el.dataset.painted='true'
         const img=picture('empty')
-        img.alt=zh()?'AI 插画 · 毯子里的小麦':'AI art · Sunny in a blanket'
+        img.alt=''
         el.prepend(img)
       }
       for (const e of hub.querySelectorAll('img[data-atlas-image]')){
@@ -170,7 +174,7 @@
       if(records.some(record=>Array.from(record.addedNodes).some(el=>el.dataset?.page==='pet'))) localize()
     })
     navChange.observe(menu,{childList:true})
-    $('.brand').href='room.html'
+    $('.brand').href='index.html'
     decorate()
     document.addEventListener('error',e=>{
       if(e.target.matches?.('.chapter img,.hub-empty img,.brand-icon'))e.target.hidden=true
@@ -182,6 +186,7 @@
   }
   if(!room){
     const refresh=()=>{
+      if(!$('#directory').hidden)return
       const header=$('#hub h1')
       if(header&&!$('#hub').hidden)document.title=header.textContent+' · FreeCat'
       else document.title=zh()?'经典撸猫 · FreeCat':'Classic · FreeCat'

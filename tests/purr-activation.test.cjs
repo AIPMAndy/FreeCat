@@ -30,7 +30,7 @@ async function run(html){
   f.event('pointerup');assert(f.contexts.length===1,'touch release requests audio');
   f.advance(2200);assert(f.state().previewUntil===0,'preview clock waits for actual audio start');
   f.contexts[0].activate();await Promise.resolve();
-  assert(f.state().previewUntil===f.now()+1400&&f.state().purring,'delayed resume still gets full audible preview window');
+  assert(f.state().previewUntil===f.now()+3000&&f.state().purring,'delayed resume still gets full audible preview window');
   f.button.onclick();assert(f.state().soundMuted&&!f.state().audio,'mute closes audio');
   f.event('pointerdown');f.event('pointerup');assert(f.contexts.length===1,'mute remains respected');
   f=fixture(html);f.event('pointerdown');f.event('pointercancel');assert(f.contexts.length===0,'cancel cannot activate audio');
